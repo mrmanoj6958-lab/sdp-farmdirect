@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmDirect - Customer Shop</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f4f7f5;
+      font-family: Arial, sans-serif;
+      color: #222222;
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dce3df;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      color: #1b6b3a;
+      font-size: 22px;
+    }
+
+    header p {
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .user-pill {
+      background-color: #e8f5ee;
+      color: #1b6b3a;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    nav {
+      width: 200px;
+      background-color: #ffffff;
+      border-right: 1px solid #dce3df;
+      padding: 20px 12px;
+    }
+
+    nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 14px;
+      color: #444444;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px;
+    }
+
+    .tab-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tab-section.active {
+      display: flex;
+    }
+
+    .banner {
+      background-color: #e9f5ec;
+      border: 1px solid #cde5d4;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .banner h1 {
+      font-size: 22px;
+      color: #163a24;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #3f5c49;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #dce3df;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .stat-box p {
+      font-size: 13px;
+      color: #555555;
+    }
+
+    .stat-box h2 {
+      font-size: 22px;
+      color: #111111;
+      margin-top: 6px;
+    }
+
+    .box {
+      background-color: #ffffff;
+      border: 1px solid #dce3df;
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+
+    h3 {
+      font-size: 17px;
+      color: #163a24;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #444444;
+    }
+
+    input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5d0;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 260px;
+      margin-right: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background-color: #1b6b3a;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      background-color: #e8f5ee;
+      color: #1b6b3a;
+      border: 1px solid #cde5d4;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-small {
+      margin-top: 10px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #cde5d4;
+      background-color: #e8f5ee;
+      color: #1b6b3a;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e6ece8;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #f8faf9;
+      color: #555555;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .item-card {
+      border: 1px solid #dce3df;
+      border-radius: 8px;
+      padding: 14px;
+      background-color: #ffffff;
+    }
+
+    .item-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .item-card h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .price {
+      color: #1b6b3a;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .qty {
+      font-size: 12px;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .green { background-color: #e5f6eb; color: #15803d; }
+    .blue { background-color: #e8f2ff; color: #1d4ed8; }
+    .yellow { background-color: #fef3c7; color: #b45309; }
+    .gray { background-color: #f1f5f9; color: #475569; }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 14px;
+      max-width: 340px;
+    }
+
+    .summary-total {
+      border-top: 1px solid #dce3df;
+      margin-top: 6px;
+      padding-top: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h2>🌱 FarmDirect</h2>
+      <p>From Farmers • To You</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <div class="user-pill">🛒 Buyer: <span id="buyerHeaderName">Buyer</span></div>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <button onclick="openTab('shop')">Shop Produce</button>
+      <button onclick="openTab('cart')">Cart (<span id="navCartCount">0</span>)</button>
+      <button onclick="openTab('orders')">Orders</button>
+    </nav>
+
+    <main>
+      <section id="shop" class="tab-section active">
+        <div class="banner">
+          <h1>Fresh Produce Directly From Local Farmers</h1>
+          <p>Browse daily harvest from farms near you.</p>
+        </div>
+
+        <div class="box">
+          <h3>Available Produce</h3>
+          <div class="grid" id="allListingsGrid">
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="Tomato">
+              <h4>Tomato</h4>
+              <p class="price">₹ 20 / kg</p>
+              <p class="qty">Quantity: 200 kg</p>
+              <span class="pill green">Available</span>
+              <button class="btn-small" onclick="buyItem('Tomato', 'Arun Kumar', 20)">Buy</button>
+            </div>
+
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Paddy">
+              <h4>Paddy (Raw Rice)</h4>
+              <p class="price">₹ 28 / kg</p>
+              <p class="qty">Quantity: 500 kg</p>
+              <span class="pill green">Available</span>
+              <button class="btn-small" onclick="buyItem('Paddy (Raw Rice)', 'Arun Kumar', 28)">Buy</button>
+            </div>
+
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=400&q=80" alt="Lady's Finger">
+              <h4>Lady's Finger</h4>
+              <p class="price">₹ 18 / kg</p>
+              <p class="qty">Quantity: 100 kg</p>
+              <span class="pill green">Available</span>
+              <button class="btn-small" onclick="buyItem('Lady\'s Finger', 'Arun Kumar', 18)">Buy</button>
+            </div>
+
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=400&q=80" alt="Mango">
+              <h4>Mango (Alphonso)</h4>
+              <p class="price">₹ 50 / kg</p>
+              <p class="qty">Quantity: 50 kg</p>
+              <span class="pill blue">In Auction</span>
+              <button class="btn-small" onclick="buyItem('Mango (Alphonso)', 'Arun Kumar', 50)">Buy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cart" class="tab-section">
+        <div class="banner">
+          <h1>Your Shopping Cart</h1>
+          <p>Review your selected farm produce before placing your order.</p>
+        </div>
+
+        <div class="box">
+          <h3>Cart Items (<span id="cartBoxCount">0</span>)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Farmer</th>
+                <th>Rate</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cartTableBody">
+              <tr>
+                <td colspan="6">Your cart is empty.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box">
+          <h3>Order Summary & Delivery</h3>
+          <div class="summary-line">
+            <span>Items Subtotal</span>
+            <span>₹ <span id="subTotal">0</span></span>
+          </div>
+          <div class="summary-line">
+            <span>Delivery Charge</span>
+            <span>₹ <span id="deliveryFee">0</span></span>
+          </div>
+          <div class="summary-line summary-total">
+            <span>Total Payable</span>
+            <span class="price">₹ <span id="grandTotal">0</span></span>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <p style="margin-bottom: 8px;"><strong>Payment Mode:</strong> Cash on Delivery</p>
+            <input type="text" id="deliveryAddress" placeholder="Enter delivery address...">
+            <input type="text" id="deliveryPhone" placeholder="Phone number...">
+            <br>
+            <button class="btn" onclick="placeOrder()">Place Order</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="orders" class="tab-section">
+        <div class="banner">
+          <h1>My Orders</h1>
+          <p>Track your recent and past produce orders from farmers.</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <p>Total Orders</p>
+            <h2 id="totalOrdersNum">3</h2>
+          </div>
+          <div class="stat-box">
+            <p>Active Orders</p>
+            <h2 id="activeOrdersNum">1</h2>
+          </div>
+          <div class="stat-box">
+            <p>Delivered</p>
+            <h2>2</h2>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Order History</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Crop & Quantity</th>
+                <th>Farmer</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              <tr>
+                <td>#ORD-203</td>
+                <td><strong>Tomato (10 kg)</strong></td>
+                <td>Arun Kumar</td>
+                <td class="price">₹ 200</td>
+                <td>08 Dec 2026</td>
+                <td><span class="pill yellow">Pending</span></td>
+              </tr>
+              <tr>
+                <td>#ORD-202</td>
+                <td><strong>Mango (5 kg)</strong></td>
+                <td>Arun Kumar</td>
+                <td class="price">₹ 250</td>
+                <td>05 Dec 2026</td>
+                <td><span class="pill green">Delivered</span></td>
+              </tr>
+              <tr>
+                <td>#ORD-201</td>
+                <td><strong>Paddy (20 kg)</strong></td>
+                <td>Arun Kumar</td>
+                <td class="price">₹ 560</td>
+                <td>01 Dec 2026</td>
+                <td><span class="pill green">Delivered</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var currentUser = JSON.parse(localStorage.getItem("farmdirect_currentUser"));
+
+    if (currentUser == null) {
+      alert("Please login first!");
+      window.location.href = "home.html";
+    } else {
+      document.getElementById("buyerHeaderName").innerHTML = currentUser.name;
+    }
+
+    var cart = [];
+    var orderNumber = 204;
+    var totalOrders = 3;
+    var activeOrders = 1;
+
+    function openTab(tabId) {
+      document.getElementById("shop").style.display = "none";
+      document.getElementById("cart").style.display = "none";
+      document.getElementById("orders").style.display = "none";
+
+      document.getElementById(tabId).style.display = "flex";
+    }
+
+    function buyItem(name, farmer, price) {
+      var found = false;
+
+      for (var i = 0; i < cart.length; i++) {
+        if (cart[i].name == name) {
+          cart[i].qty = cart[i].qty + 1;
+          found = true;
+          break;
+        }
+      }
+
+      if (found == false) {
+        cart.push({
+          name: name,
+          farmer: farmer,
+          price: price,
+          qty: 1
+        });
+      }
+
+      updateCart();
+      alert(name + " (1 kg) added to cart!");
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById("navCartCount").innerHTML = cart.length;
+      document.getElementById("cartBoxCount").innerHTML = cart.length;
+
+      var body = document.getElementById("cartTableBody");
+
+      if (cart.length == 0) {
+        body.innerHTML = '<tr><td colspan="6">Your cart is empty.</td></tr>';
+        document.getElementById("subTotal").innerHTML = "0";
+        document.getElementById("deliveryFee").innerHTML = "0";
+        document.getElementById("grandTotal").innerHTML = "0";
+        return;
+      }
+
+      var rows = "";
+      var subTotal = 0;
+
+      for (var i = 0; i < cart.length; i++) {
+        var itemTotal = cart[i].price * cart[i].qty;
+        subTotal = subTotal + itemTotal;
+
+        rows +=
+          '<tr>' +
+            '<td><strong>' + cart[i].name + '</strong></td>' +
+            '<td>' + cart[i].farmer + '</td>' +
+            '<td>₹ ' + cart[i].price + ' / kg</td>' +
+            '<td>' + cart[i].qty + ' kg</td>' +
+            '<td class="price">₹ ' + itemTotal + '</td>' +
+            '<td><button class="btn-light" onclick="removeItem(' + i + ')">Remove</button></td>' +
+          '</tr>';
+      }
+
+      body.innerHTML = rows;
+      document.getElementById("subTotal").innerHTML = subTotal;
+      document.getElementById("deliveryFee").innerHTML = "20";
+      document.getElementById("grandTotal").innerHTML = subTotal + 20;
+    }
+
+    function placeOrder() {
+      if (cart.length == 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      var address = document.getElementById("deliveryAddress").value;
+      var phone = document.getElementById("deliveryPhone").value;
+
+      if (address == "" || phone == "") {
+        alert("Please enter delivery address and phone number!");
+        return;
+      }
+
+      var itemsText = "";
+      var subTotal = 0;
+
+      for (var i = 0; i < cart.length; i++) {
+        itemsText += cart[i].name + " (" + cart[i].qty + " kg)";
+        if (i < cart.length - 1) {
+          itemsText += ", ";
+        }
+        subTotal = subTotal + (cart[i].price * cart[i].qty);
+      }
+
+      var newRow =
+        '<tr>' +
+          '<td>#ORD-' + orderNumber + '</td>' +
+          '<td><strong>' + itemsText + '</strong></td>' +
+          '<td>' + cart[0].farmer + '</td>' +
+          '<td class="price">₹ ' + (subTotal + 20) + '</td>' +
+          '<td>08 Dec 2026</td>' +
+          '<td><span class="pill yellow">Pending</span></td>' +
+        '</tr>';
+
+      document.getElementById("ordersTableBody").innerHTML = newRow + document.getElementById("ordersTableBody").innerHTML;
+
+      orderNumber = orderNumber + 1;
+      totalOrders = totalOrders + 1;
+      activeOrders = activeOrders + 1;
+      document.getElementById("totalOrdersNum").innerHTML = totalOrders;
+      document.getElementById("activeOrdersNum").innerHTML = activeOrders;
+
+      cart = [];
+      updateCart();
+      document.getElementById("deliveryAddress").value = "";
+      document.getElementById("deliveryPhone").value = "";
+
+      alert("Order placed successfully!");
+      openTab("orders");
+    }
+
+    function logout() {
+      localStorage.removeItem("farmdirect_currentUser");
+      window.location.href = "home.html";
+    }
+  </script>
+
+</body>
+</html>

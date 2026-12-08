@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmDirect - Farmer Portal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f5;
+      color: #222222;
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dce3df;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      color: #1b6b3a;
+    }
+
+    header p {
+      font-size: 12px;
+      color: #555555;
+    }
+
+    .user-badge {
+      background-color: #e8f5ee;
+      color: #1b6b3a;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    nav {
+      width: 200px;
+      background-color: #ffffff;
+      border-right: 1px solid #dce3df;
+      padding: 20px 12px;
+    }
+
+    nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 14px;
+      color: #444444;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px;
+    }
+
+    .tab-section {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tab-section.active {
+      display: flex;
+    }
+
+    .banner {
+      background-color: #e9f5ec;
+      border: 1px solid #cde5d4;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .banner h1 {
+      color: #163a24;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      color: #3f5c49;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+    }
+
+    .stat-card {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #dce3df;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .stat-card p {
+      font-size: 13px;
+      color: #555555;
+    }
+
+    .stat-card h2 {
+      font-size: 24px;
+      margin: 6px 0;
+    }
+
+    .stat-card span {
+      font-size: 12px;
+      color: #1b6b3a;
+      font-weight: bold;
+    }
+
+    .box {
+      background-color: #ffffff;
+      border: 1px solid #dce3df;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .item-card {
+      border: 1px solid #dce3df;
+      border-radius: 8px;
+      padding: 14px;
+      background-color: #ffffff;
+    }
+
+    .item-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .item-card h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .price {
+      color: #1b6b3a;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .qty {
+      font-size: 12px;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .green { background-color: #e5f6eb; color: #15803d; }
+    .blue { background-color: #e8f2ff; color: #1d4ed8; }
+    .yellow { background-color: #fef3c7; color: #b45309; }
+    .gray { background-color: #f1f5f9; color: #475569; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #e6ece8;
+      font-size: 14px;
+    }
+
+    th {
+      color: #666666;
+      font-size: 13px;
+    }
+
+    .btn {
+      background-color: #1b6b3a;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-small {
+      margin-top: 10px;
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #dce3df;
+      background-color: #f4f7f5;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-inline {
+      padding: 5px 10px;
+      border: 1px solid #dce3df;
+      background-color: #f4f7f5;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-content {
+      background-color: #ffffff;
+      width: 340px;
+      margin: 100px auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 12px;
+      color: #1b6b3a;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #cbd5d0;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h2>🌱 FarmDirect</h2>
+      <p>From Farmers • To You</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 26px;">
+      <div class="user-badge">👤 <span id="farmerHeaderName">Farmer</span> (Farmer)</div>
+      <div><button class="btn" onclick="logout()">Logout</button></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <button onclick="openTab('dashboard')">Dashboard</button>
+      <button onclick="openTab('listings')">My Listings</button>
+      <button onclick="openTab('buyers')">Buyers</button>
+      <button onclick="openTab('orders')">Orders</button>
+    </nav>
+
+    <main>
+      <section id="dashboard" class="tab-section active">
+        <div class="banner">
+          <h1>Good Morning, <span id="farmerWelcomeName">Farmer</span>!</h1>
+          <p>Your farm. Your produce. Your value.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <p>Total Listings</p>
+            <h2 id="dashCount">4</h2>
+            <span>+2 this week</span>
+          </div>
+          <div class="stat-card">
+            <p>Active Auctions</p>
+            <h2 id="dashAuctionCount">3</h2>
+            <span>+1 this week</span>
+          </div>
+          <div class="stat-card">
+            <p>Total Orders</p>
+            <h2>5</h2>
+            <span>+2 this week</span>
+          </div>
+          <div class="stat-card" style="background-color: #f1fbf4;">
+            <p>Total Revenue</p>
+            <h2>₹ 24,500</h2>
+            <span>+15% this month</span>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-header">
+            <h3>Recent Orders</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Buyer</th>
+                <th>Crop</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Karan Singh</strong></td>
+                <td>Tomato (50 kg)</td>
+                <td>₹ 1,000</td>
+                <td><span class="pill yellow">Pending</span></td>
+              </tr>
+              <tr>
+                <td><strong>Suresh Kumar</strong></td>
+                <td>Lady's Finger (30 kg)</td>
+                <td>₹ 540</td>
+                <td><span class="pill blue">Shipped</span></td>
+              </tr>
+              <tr>
+                <td><strong>Anita Roy</strong></td>
+                <td>Mango (40 kg)</td>
+                <td>₹ 2,000</td>
+                <td><span class="pill green">Delivered</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="listings" class="tab-section">
+        <div class="box">
+          <div class="box-header">
+            <div>
+              <h3>My Listings (<span id="listCount">4</span>)</h3>
+              <p style="font-size: 13px; color: #666;">Manage your produce and stock</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn" onclick="openAddModal()">+ Add Crop</button>
+            </div>
+          </div>
+
+          <div class="grid" id="allListingsGrid">
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="Tomato">
+              <h4>Tomato</h4>
+              <p class="price">₹ 20 / kg</p>
+              <p class="qty">Quantity: 200 kg</p>
+              <span class="pill green">Available</span>
+              <button class="btn-small" onclick="alert('Editing Tomato')">Edit</button>
+            </div>
+
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Paddy">
+              <h4>Paddy (Raw Rice)</h4>
+              <p class="price">₹ 28 / kg</p>
+              <p class="qty">Quantity: 500 kg</p>
+              <span class="pill green">Available</span>
+              <button class="btn-small" onclick="alert('Editing Paddy')">Edit</button>
+            </div>
+
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=400&q=80" alt="Lady's Finger">
+              <h4>Lady's Finger</h4>
+              <p class="price">₹ 18 / kg</p>
+              <p class="qty">Quantity: 100 kg</p>
+              <span class="pill green">Available</span>
+              <button class="btn-small" onclick="alert('Editing Lady\'s Finger')">Edit</button>
+            </div>
+
+            <div class="item-card">
+              <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=400&q=80" alt="Mango">
+              <h4>Mango (Alphonso)</h4>
+              <p class="price">₹ 50 / kg</p>
+              <p class="qty">Quantity: 50 kg</p>
+              <span class="pill blue">In Auction</span>
+              <button class="btn-small" onclick="alert('Editing Mango')">Edit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="buyers" class="tab-section">
+        <div class="box">
+          <div class="box-header">
+            <div>
+              <h3>Buyers & Inquiries</h3>
+              <p style="font-size: 13px; color: #666;">Connect with wholesale and retail buyers</p>
+            </div>
+          </div>
+
+          <table id="buyersTable">
+            <thead>
+              <tr>
+                <th>Buyer Name</th>
+                <th>Location</th>
+                <th>Crop Requested</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Priya Sharma</strong></td>
+                <td>Coimbatore</td>
+                <td>Paddy (Raw Rice)</td>
+                <td>300 kg</td>
+                <td><span class="pill gray">Contacted</span></td>
+                <td><button class="btn-inline" onclick="alert('Message sent to Priya Sharma')">Message</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ravi Teja</strong></td>
+                <td>Pollachi</td>
+                <td>Lady's Finger</td>
+                <td>80 kg</td>
+                <td><span class="pill green">Deal Agreed</span></td>
+                <td><button class="btn-inline" onclick="alert('Viewing deal with Ravi Teja')">View Deal</button></td>
+              </tr>
+              <tr>
+                <td><strong>Manoj Kumar</strong></td>
+                <td>Tiruppur</td>
+                <td>Tomato</td>
+                <td>150 kg</td>
+                <td><span class="pill yellow">New Inquiry</span></td>
+                <td><button class="btn-inline" onclick="alert('Reply sent to Manoj Kumar')">Reply</button></td>
+              </tr>
+              <tr>
+                <td><strong>Anita Roy</strong></td>
+                <td>Salem</td>
+                <td>Mango (Alphonso)</td>
+                <td>50 kg</td>
+                <td><span class="pill green">Verified Buyer</span></td>
+                <td><button class="btn-inline" onclick="alert('Message sent to Anita Roy')">Message</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="orders" class="tab-section">
+        <div class="stats">
+          <div class="stat-card">
+            <p>All Orders</p>
+            <h2>5</h2>
+            <span>This month</span>
+          </div>
+          <div class="stat-card">
+            <p>Pending Dispatch</p>
+            <h2>1</h2>
+            <span>Needs action</span>
+          </div>
+          <div class="stat-card">
+            <p>Completed Orders</p>
+            <h2>3</h2>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-header">
+            <div>
+              <h3>Customer Orders</h3>
+              <p style="font-size: 13px; color: #666;">Update delivery status for buyer orders</p>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Buyer</th>
+                <th>Crop & Quantity</th>
+                <th>Total Price</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-105</td>
+                <td><strong>Karan Singh</strong></td>
+                <td>Tomato (50 kg)</td>
+                <td>₹ 1,000</td>
+                <td>07 Dec 2026</td>
+                <td id="status-105"><span class="pill yellow">Pending</span></td>
+                <td id="action-105"><button class="btn-inline" onclick="markShipped('105')">Mark Shipped</button></td>
+              </tr>
+              <tr>
+                <td>#ORD-104</td>
+                <td><strong>Suresh Kumar</strong></td>
+                <td>Lady's Finger (30 kg)</td>
+                <td>₹ 540</td>
+                <td>06 Dec 2026</td>
+                <td id="status-104"><span class="pill blue">Shipped</span></td>
+                <td id="action-104"><button class="btn-inline" onclick="markDelivered('104')">Mark Delivered</button></td>
+              </tr>
+              <tr>
+                <td>#ORD-103</td>
+                <td><strong>Anita Roy</strong></td>
+                <td>Mango (40 kg)</td>
+                <td>₹ 2,000</td>
+                <td>04 Dec 2026</td>
+                <td><span class="pill green">Delivered</span></td>
+                <td><span style="font-size: 12px; color: #777;">Completed</span></td>
+              </tr>
+              <tr>
+                <td>#ORD-102</td>
+                <td><strong>Priya Sharma</strong></td>
+                <td>Paddy (200 kg)</td>
+                <td>₹ 5,600</td>
+                <td>02 Dec 2026</td>
+                <td><span class="pill green">Delivered</span></td>
+                <td><span style="font-size: 12px; color: #777;">Completed</span></td>
+              </tr>
+              <tr>
+                <td>#ORD-101</td>
+                <td><strong>Ravi Teja</strong></td>
+                <td>Onion (100 kg)</td>
+                <td>₹ 1,200</td>
+                <td>30 Nov 2026</td>
+                <td><span class="pill green">Delivered</span></td>
+                <td><span style="font-size: 12px; color: #777;">Completed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="addModal">
+    <div class="modal-content">
+      <h3>Add New Crop</h3>
+      <input type="text" id="cropName" placeholder="Crop Name (e.g., Onion)">
+      <input type="number" id="cropPrice" placeholder="Price per kg (e.g., 15)">
+      <input type="number" id="cropQty" placeholder="Quantity in kg (e.g., 100)">
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button class="btn-small" style="width: auto; margin: 0;" onclick="closeAddModal()">Cancel</button>
+        <button class="btn" onclick="saveCrop()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var currentUser = JSON.parse(localStorage.getItem("farmdirect_currentUser"));
+
+    if (currentUser == null) {
+      alert("Please login first!");
+      window.location.href = "home.html";
+    } else {
+      document.getElementById("farmerHeaderName").innerHTML = currentUser.name;
+      document.getElementById("farmerWelcomeName").innerHTML = currentUser.name;
+    }
+
+    var totalCrops = 4;
+
+    function openTab(tabId) {
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("listings").style.display = "none";
+      document.getElementById("buyers").style.display = "none";
+      document.getElementById("orders").style.display = "none";
+
+      document.getElementById(tabId).style.display = "flex";
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").style.display = "block";
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").style.display = "none";
+    }
+
+    function saveCrop() {
+      var name = document.getElementById("cropName").value;
+      var price = document.getElementById("cropPrice").value;
+      var qty = document.getElementById("cropQty").value;
+
+      if (name == "" || price == "" || qty == "") {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      var cardHTML =
+        '<div class="item-card">' +
+          '<img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="' + name + '">' +
+          '<h4>' + name + '</h4>' +
+          '<p class="price">₹ ' + price + ' / kg</p>' +
+          '<p class="qty">Quantity: ' + qty + ' kg</p>' +
+          '<span class="pill green">Available</span>' +
+          '<button class="btn-small" onclick="alert(\'Editing ' + name + '\')">Edit</button>' +
+        '</div>';
+
+      document.getElementById("allListingsGrid").innerHTML += cardHTML;
+
+      totalCrops = totalCrops + 1;
+      document.getElementById("listCount").innerHTML = totalCrops;
+      document.getElementById("dashCount").innerHTML = totalCrops;
+
+      document.getElementById("cropName").value = "";
+      document.getElementById("cropPrice").value = "";
+      document.getElementById("cropQty").value = "";
+      closeAddModal();
+      alert("Your crop is added!");
+    }
+
+    function markShipped(orderId) {
+      document.getElementById("status-" + orderId).innerHTML = '<span class="pill blue">Shipped</span>';
+      document.getElementById("action-" + orderId).innerHTML = '<button class="btn-inline" onclick="markDelivered(\'' + orderId + '\')">Mark Delivered</button>';
+    }
+
+    function markDelivered(orderId) {
+      document.getElementById("status-" + orderId).innerHTML = '<span class="pill green">Delivered</span>';
+      document.getElementById("action-" + orderId).innerHTML = '<span style="font-size: 12px; color: #777;">Completed</span>';
+    }
+
+    function logout() {
+      localStorage.removeItem("farmdirect_currentUser");
+      window.location.href = "home.html";
+    }
+  </script>
+
+</body>
+</html>
