@@ -25,17 +25,19 @@
 
         .nav {
             display: flex;
-            gap: 36px;
+            gap: 28px;
         }
 
         .nav a {
             text-decoration: none;
             color: black;
+            font-size: 14px;
+            font-weight: 500;
         }
 
         .header-btn {
             display: flex;
-            gap: 20px;
+            gap: 12px;
         }
 
         .header-btn button {
@@ -144,7 +146,7 @@
 
         .popup-box {
             background-color: #ffffff;
-            width: 350px;
+            width: 360px;
             padding: 24px;
             border-radius: 12px;
             border: 1px solid #d8e2dc;
@@ -179,6 +181,35 @@
             font-size: 14px;
             box-sizing: border-box;
             background-color: #ffffff;
+        }
+
+        .otp-banner {
+            background-color: #e8f5ed;
+            border: 1px solid #9cc5ac;
+            color: #14532d;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .otp-code-text {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .resend-link {
+            background: none;
+            border: none;
+            color: #1b6b3a;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
         }
 
         .popup-buttons {
@@ -217,9 +248,10 @@
 
         <nav class="nav">
             <a href="#">Home</a>
-            <a href="shopping.html">Fresh Crops</a>
+            <a href="shopping.html" onclick="goToPortal(event, 'customer')">Fresh Crops</a>
+            <a href="manager.html" onclick="goToPortal(event, 'manager')">Quality Manager</a>
+            <a href="delivery.html" onclick="goToPortal(event, 'delivery')">Delivery Portal</a>
             <a href="#why-us">Why us</a>
-            <a href="#contact">Contact</a>
         </nav>
 
         <section class="header-btn">
@@ -232,10 +264,10 @@
         <section class="Content-1">
             <div class="hero-left">
                 <h1>Fresh Harvest Straight From <br> Local Farms</h1>
-                <p>Buy vegetables, grains, and fruits directly from farmers with zero <br> middleman. Fair prices for growers and fresh food for your family.</p>
+                <p>Buy vegetables, grains, and fruits directly from farmers with zero <br> middleman. Quality-checked and OTP-verified delivery to your doorstep.</p>
                 <div class="header-btn">
-                    <button style="background-color: #ffffff; color: #1b6b3a;" onclick="openLogin()">Shop Fresh Crops</button>
-                    <button style="background-color: #1b6b3a; color: #ffffff;" onclick="openLogin()">Dashboard / Sell</button>
+                    <button style="background-color: #ffffff; color: #1b6b3a;" type="button" onclick="goToPortal(event, 'customer')">Shop Fresh Crops</button>
+                    <button style="background-color: #1b6b3a; color: #ffffff;" type="button" onclick="goToPortal(event, 'farmer')">Farmer Portal</button>
                 </div>
             </div>
             <div class="hero-right">
@@ -247,7 +279,7 @@
             <div class="Content-2">
                 <div>
                     <h1>Why Choose FarmDirect ?</h1>
-                    <p>A simple platform connecting local farmers and buyers directly.</p>
+                    <p>A transparent platform connecting farmers, quality managers, delivery partners, and buyers.</p>
                 </div>
                 <section class="cards">
                     <div class="c">
@@ -255,12 +287,12 @@
                         <p>No commission agents or extra store markups. Farmers set their own fair market rate.</p>
                     </div>
                     <div class="c">
-                        <h2><span>2</span> Same-Day Harvest</h2>
-                        <p>Produce is harvested fresh on order and delivered straight from local farms to your doorstep.</p>
+                        <h2><span>2</span> Manager Quality Check</h2>
+                        <p>Every order is inspected and approved by a quality manager before shipping.</p>
                     </div>
                     <div class="c">
-                        <h2><span>3</span> Live Crop Auctions</h2>
-                        <p>Bulk buyers and local shops can bid directly on available farm stock in real time.</p>
+                        <h2><span>3</span> OTP-Verified Delivery</h2>
+                        <p>Customers confirm doorstep delivery using a secure 6-digit OTP with the delivery partner.</p>
                     </div>
                 </section>
             </div>
@@ -270,20 +302,20 @@
             <div class="Content-2">
                 <div>
                     <h1>How FarmDirect Works</h1>
-                    <p>Connecting farmers and buyers in three simple steps</p>
+                    <p>End-to-end verified harvest fulfillment in three steps</p>
                 </div>
                 <section class="cards">
                     <div class="c">
-                        <h2>1. Farmers List Harvest</h2>
-                        <p>Farmers upload their freshly harvested crops and set fair prices.</p>
+                        <h2>1. Farmers List & Buyers Order</h2>
+                        <p>Farmers upload fresh harvest with photos, and customers place direct orders.</p>
                     </div>
                     <div class="c">
-                        <h2>2. Buyers Place Direct Orders</h2>
-                        <p>Buyers browse, select, and purchase produce directly online.</p>
+                        <h2>2. Quality Manager Approves</h2>
+                        <p>The manager evaluates the product and marks verified orders as Shipped.</p>
                     </div>
                     <div class="c">
-                        <h2>3. Fair Zero-Middleman Pay</h2>
-                        <p>Farmers receive full, direct payments with absolutely zero cuts.</p>
+                        <h2>3. Delivery Partner Verifies OTP</h2>
+                        <p>The delivery person verifies the customer's OTP to mark the order Delivered.</p>
                     </div>
                 </section>
             </div>
@@ -294,7 +326,11 @@
         <section class="footer">
             <div class="header-btn" style="display: flex; align-items: center; justify-content: space-around; margin-bottom: 10px; background-color: #1b6b3a; padding: 18px;">
                 <h2 style="color: #ffffff;">Together for a stronger farming future</h2>
-                <button onclick="openLogin()">Go to Farmer Dashboard</button>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" onclick="goToPortal(event, 'farmer')">Farmer Portal</button>
+                    <button type="button" onclick="goToPortal(event, 'manager')">Manager Portal</button>
+                    <button type="button" onclick="goToPortal(event, 'delivery')">Delivery Portal</button>
+                </div>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-around; font-weight: bold; margin-bottom: 10px;">
                 <p>FarmDirect - Direct Agriculture Marketplace</p>
@@ -303,10 +339,11 @@
         </section>
     </footer>
 
+    <!-- Login Popup -->
     <div class="popup-bg" id="loginPopup">
         <div class="popup-box">
             <h2>Login to FarmDirect</h2>
-            <p>Enter your details to access your account.</p>
+            <p id="loginSubtitle">Enter your details to access your account.</p>
 
             <form onsubmit="submitLogin(event)">
                 <label>Email or Phone</label>
@@ -323,16 +360,45 @@
         </div>
     </div>
 
+    <!-- Farmer 2-Step Verification OTP Popup -->
+    <div class="popup-bg" id="otpPopup">
+        <div class="popup-box">
+            <h2>Farmer 2-Step Verification</h2>
+            <p id="otpMessage">Enter the 6-digit OTP sent to your registered contact.</p>
+
+            <div class="otp-banner">
+                <div>
+                    <div style="font-size: 11px;">Your Verification OTP:</div>
+                    <span class="otp-code-text" id="generatedOtpDisplay">000000</span>
+                </div>
+                <button type="button" class="resend-link" onclick="generateAndShowOtp()">Resend OTP</button>
+            </div>
+
+            <form onsubmit="verifyFarmerOtp(event)">
+                <label>Enter 6-Digit OTP</label>
+                <input type="text" id="otpInput" maxlength="6" placeholder="Enter 6-digit OTP" required>
+
+                <div class="popup-buttons">
+                    <button type="button" class="btn-outline" onclick="closeOtpPopup()">Cancel</button>
+                    <button type="submit" class="btn-solid">Verify & Proceed</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Popup -->
     <div class="popup-bg" id="registerPopup">
         <div class="popup-box">
             <h2>Create Account</h2>
-            <p>Register as a farmer or customer.</p>
+            <p>Register as a Customer, Farmer, Quality Manager, or Delivery Partner.</p>
 
             <form onsubmit="submitRegister(event)">
                 <label>Register As</label>
                 <select id="regRole">
                     <option value="customer">Customer</option>
                     <option value="farmer">Farmer</option>
+                    <option value="manager">Quality Manager</option>
+                    <option value="delivery">Delivery Person</option>
                 </select>
 
                 <label>Full Name</label>
@@ -353,7 +419,30 @@
     </div>
 
     <script>
-        function openLogin() {
+        var pendingFarmerUser = null;
+        var currentFarmerOtp = "";
+
+        var ROLE_PAGES = {
+            farmer: "dashboard_1.html",
+            customer: "shopping.html",
+            manager: "manager.html",
+            delivery: "delivery.html"
+        };
+
+        var ROLE_LABELS = {
+            farmer: "Farmer",
+            customer: "Customer",
+            manager: "Quality Manager",
+            delivery: "Delivery Person"
+        };
+
+        function openLogin(expectedRole) {
+            var sub = document.getElementById("loginSubtitle");
+            if (expectedRole && ROLE_LABELS[expectedRole]) {
+                sub.textContent = "Sign in with your " + ROLE_LABELS[expectedRole] + " account.";
+            } else {
+                sub.textContent = "Enter your details to access your account.";
+            }
             document.getElementById("loginPopup").style.display = "flex";
         }
 
@@ -361,7 +450,10 @@
             document.getElementById("loginPopup").style.display = "none";
         }
 
-        function openRegister() {
+        function openRegister(defaultRole) {
+            if (defaultRole && ROLE_PAGES[defaultRole]) {
+                document.getElementById("regRole").value = defaultRole;
+            }
             document.getElementById("registerPopup").style.display = "flex";
         }
 
@@ -369,12 +461,66 @@
             document.getElementById("registerPopup").style.display = "none";
         }
 
+        function generateAndShowOtp() {
+            currentFarmerOtp = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById("generatedOtpDisplay").textContent = currentFarmerOtp;
+            document.getElementById("otpInput").value = "";
+            document.getElementById("otpInput").focus();
+        }
+
+        function openOtpPopup(farmerUser) {
+            pendingFarmerUser = farmerUser;
+            document.getElementById("otpMessage").textContent =
+                "Welcome " + farmerUser.name + "! Enter the 6-digit OTP sent to " + farmerUser.contact + ".";
+            document.getElementById("otpPopup").style.display = "flex";
+            generateAndShowOtp();
+        }
+
+        function closeOtpPopup() {
+            pendingFarmerUser = null;
+            currentFarmerOtp = "";
+            document.getElementById("otpInput").value = "";
+            document.getElementById("otpPopup").style.display = "none";
+        }
+
+        function getCurrentUser() {
+            try {
+                return JSON.parse(localStorage.getItem("farmdirect_currentUser"));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function redirectByRole(role) {
+            window.location.href = ROLE_PAGES[role] || "shopping.html";
+        }
+
+        function goToPortal(event, targetRole) {
+            if (event) event.preventDefault();
+            var user = getCurrentUser();
+            if (user && user.role === targetRole) {
+                redirectByRole(user.role);
+            } else if (user) {
+                var switchAcc = confirm(
+                    "You are currently logged in as " + user.name + " (" + (ROLE_LABELS[user.role] || user.role) + ").\n\nClick OK to switch accounts, or Cancel to open your current portal."
+                );
+                if (switchAcc) {
+                    localStorage.removeItem("farmdirect_currentUser");
+                    openLogin(targetRole);
+                } else {
+                    redirectByRole(user.role);
+                }
+            } else {
+                openLogin(targetRole);
+            }
+        }
+
         function submitRegister(event) {
             event.preventDefault();
 
             var role = document.getElementById("regRole").value;
-            var name = document.getElementById("regName").value;
-            var contact = document.getElementById("regUser").value;
+            var name = document.getElementById("regName").value.trim();
+            var contact = document.getElementById("regUser").value.trim();
             var password = document.getElementById("regPass").value;
 
             var users = JSON.parse(localStorage.getItem("farmdirect_users") || "[]");
@@ -387,6 +533,7 @@
             }
 
             users.push({
+                id: "user-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
                 role: role,
                 name: name,
                 contact: contact,
@@ -395,38 +542,72 @@
 
             localStorage.setItem("farmdirect_users", JSON.stringify(users));
 
-            alert("Registration successful! Please login.");
+            alert("Registration successful as " + (ROLE_LABELS[role] || role) + "! Please login.");
             event.target.reset();
             closeRegister();
-            openLogin();
+            openLogin(role);
         }
 
         function submitLogin(event) {
             event.preventDefault();
 
-            var contact = document.getElementById("loginUser").value;
+            var contact = document.getElementById("loginUser").value.trim();
             var password = document.getElementById("loginPass").value;
 
             var users = JSON.parse(localStorage.getItem("farmdirect_users") || "[]");
             var foundUser = null;
+            var updated = false;
 
             for (var i = 0; i < users.length; i++) {
                 if (users[i].contact == contact && users[i].password == password) {
+                    if (!users[i].id) {
+                        users[i].id = "user-" + Date.now() + "-" + i;
+                        updated = true;
+                    }
                     foundUser = users[i];
                     break;
                 }
             }
 
+            if (updated) {
+                localStorage.setItem("farmdirect_users", JSON.stringify(users));
+            }
+
             if (foundUser != null) {
-                localStorage.setItem("farmdirect_currentUser", JSON.stringify(foundUser));
+                event.target.reset();
+                closeLogin();
 
                 if (foundUser.role == "farmer") {
-                    window.location.href = "dashboard_1.html";
+                    openOtpPopup(foundUser);
                 } else {
-                    window.location.href = "shopping.html";
+                    localStorage.setItem("farmdirect_currentUser", JSON.stringify(foundUser));
+                    redirectByRole(foundUser.role);
                 }
             } else {
                 alert("Invalid email/phone or password!");
+            }
+        }
+
+        function verifyFarmerOtp(event) {
+            event.preventDefault();
+
+            var enteredOtp = document.getElementById("otpInput").value.trim();
+
+            if (!pendingFarmerUser) {
+                closeOtpPopup();
+                openLogin("farmer");
+                return;
+            }
+
+            if (enteredOtp === currentFarmerOtp) {
+                localStorage.setItem("farmdirect_currentUser", JSON.stringify(pendingFarmerUser));
+                pendingFarmerUser = null;
+                currentFarmerOtp = "";
+                window.location.href = "dashboard_1.html";
+            } else {
+                alert("Invalid OTP! Please check the code and try again.");
+                document.getElementById("otpInput").value = "";
+                document.getElementById("otpInput").focus();
             }
         }
     </script>

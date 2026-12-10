@@ -1,367 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FarmDirect - Farmer Portal</title>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmDirect — Farmer Portal</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --primary: #14532d;
+      --primary-hover: #0d3a1f;
+      --primary-soft: #e7f5ed;
+      --primary-border: #b3dec5;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dce5e0;
+      --radius: 14px;
     }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f7f5;
-      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
 
     header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #dce3df;
-      padding: 15px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
     }
 
-    header h2 {
-      color: #1b6b3a;
+    .brand-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .brand-group h2 { color: var(--primary); font-size: 20px; letter-spacing: -0.02em; }
+    .brand-group p { font-size: 12px; color: var(--muted); }
+
+    .home-link {
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      color: var(--primary); background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px; border-radius: 8px;
     }
 
-    header p {
-      font-size: 12px;
-      color: #555555;
-    }
+    .home-link:hover { background: #d4ede0; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     .user-badge {
-      background-color: #e8f5ee;
-      color: #1b6b3a;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: bold;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
     }
 
-    .container {
-      display: flex;
-      min-height: 100vh;
-    }
+    .layout { display: flex; min-height: calc(100vh - 66px); }
 
     nav {
-      width: 200px;
-      background-color: #ffffff;
-      border-right: 1px solid #dce3df;
-      padding: 20px 12px;
+      width: 220px; flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
     }
 
     nav button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 14px;
-      margin-bottom: 6px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      font-size: 14px;
-      color: #444444;
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 11px 14px; margin-bottom: 6px;
+      border: none; border-radius: 10px; background: transparent;
+      font-size: 14px; font-weight: 500; color: #334155;
       cursor: pointer;
     }
 
-    main {
-      flex: 1;
-      padding: 24px;
+    nav button:hover { background: var(--bg); }
+
+    nav button.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary);
     }
 
-    .tab-section {
-      display: none;
-      flex-direction: column;
-      gap: 20px;
-    }
+    main { flex: 1; padding: 24px; min-width: 0; }
 
-    .tab-section.active {
-      display: flex;
-    }
+    .tab-section { display: none; flex-direction: column; gap: 20px; }
+    .tab-section.active { display: flex; }
 
     .banner {
-      background-color: #e9f5ec;
-      border: 1px solid #cde5d4;
-      border-radius: 10px;
-      padding: 20px;
+      background: linear-gradient(125deg, #e5f5ec 0%, #f4fbf7 60%, #ffffff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius); padding: 22px 26px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(20, 83, 45, 0.05);
     }
 
-    .banner h1 {
-      color: #163a24;
-      font-size: 24px;
-      margin-bottom: 4px;
-    }
+    .banner h1 { font-size: 24px; letter-spacing: -0.02em; color: #0d2818; margin-bottom: 4px; }
+    .banner p { font-size: 14px; color: #375343; }
 
-    .banner p {
-      color: #3f5c49;
-      font-size: 14px;
-    }
-
-    .stats {
-      display: flex;
-      gap: 16px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stats-3 { grid-template-columns: repeat(3, 1fr); }
 
     .stat-card {
-      flex: 1;
-      background-color: #ffffff;
-      border: 1px solid #dce3df;
-      border-radius: 10px;
-      padding: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
     }
 
-    .stat-card p {
-      font-size: 13px;
-      color: #555555;
-    }
-
-    .stat-card h2 {
-      font-size: 24px;
-      margin: 6px 0;
-    }
-
-    .stat-card span {
-      font-size: 12px;
-      color: #1b6b3a;
-      font-weight: bold;
-    }
+    .stat-card:hover { box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); border-color: var(--primary-border); }
+    .stat-card p { font-size: 13px; color: var(--muted); }
+    .stat-card h2 { font-size: 25px; margin: 6px 0; }
+    .stat-card span { font-size: 12px; color: var(--primary); font-weight: 700; }
 
     .box {
-      background-color: #ffffff;
-      border: 1px solid #dce3df;
-      border-radius: 10px;
-      padding: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      overflow-x: auto; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
     }
 
-    .box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
+    .box-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .toolbar input, .toolbar select {
+      padding: 8px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; background: #fff;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
+    .toolbar input:focus, .toolbar select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12); }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
     .item-card {
-      border: 1px solid #dce3df;
-      border-radius: 8px;
-      padding: 14px;
-      background-color: #ffffff;
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; background: #fff;
+      display: flex; flex-direction: column;
     }
+
+    .item-card:hover { box-shadow: 0 16px 30px rgba(20, 83, 45, 0.13); border-color: var(--primary-border); }
 
     .item-card img {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      width: 100%; height: 118px; object-fit: cover;
+      border-radius: 9px; margin-bottom: 10px;
     }
 
-    .item-card h4 {
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
+    .meta-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .item-card h4 { font-size: 16px; margin: 2px 0 4px; }
+    .price { color: var(--primary); font-weight: 800; font-size: 15px; }
+    .qty { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 
-    .price {
-      color: #1b6b3a;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .qty {
-      font-size: 12px;
-      color: #666666;
-      margin-bottom: 8px;
-    }
+    .stock-quick { display: flex; gap: 6px; margin: 6px 0 10px; }
 
     .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: bold;
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; width: fit-content;
     }
 
-    .green { background-color: #e5f6eb; color: #15803d; }
-    .blue { background-color: #e8f2ff; color: #1d4ed8; }
-    .yellow { background-color: #fef3c7; color: #b45309; }
-    .gray { background-color: #f1f5f9; color: #475569; }
+    .green { background: #e5f6eb; color: #15803d; }
+    .blue { background: #e8f2ff; color: #1d4ed8; }
+    .yellow { background: #fef3c7; color: #b45309; }
+    .red { background: #fee2e2; color: #b91c1c; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 10px; }
 
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid #e6ece8;
-      font-size: 14px;
-    }
-
-    th {
-      color: #666666;
-      font-size: 13px;
-    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #e6ece8; font-size: 14px; }
+    tbody tr:hover { background-color: #f4faf6; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; background: #fafcfb; }
 
     .btn {
-      background-color: #1b6b3a;
-      color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary) 0%, #1b6e3c 100%);
+      color: #fff; border: 1.5px solid var(--primary);
+      padding: 9px 16px; border-radius: 9px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    .btn-small {
-      margin-top: 10px;
-      width: 100%;
-      padding: 6px 10px;
-      border: 1px solid #dce3df;
-      background-color: #f4f7f5;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
+    .btn:hover { box-shadow: 0 8px 18px rgba(20, 83, 45, 0.22); }
+
+    .btn-ghost {
+      background: #fff; color: var(--primary); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .btn-inline {
-      padding: 5px 10px;
-      border: 1px solid #dce3df;
-      background-color: #f4f7f5;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
+    .btn-ghost:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary-border); }
+
+    .btn-danger {
+      background: #fff; color: #b91c1c; border: 1px solid #fecaca;
+      padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+
+    .btn-danger:hover { background: #fef2f2; }
 
     .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.4);
+      display: none; position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.54); backdrop-filter: blur(5px);
+      justify-content: center; align-items: center; padding: 16px; z-index: 200;
     }
+
+    .modal.open { display: flex; }
 
     .modal-content {
-      background-color: #ffffff;
-      width: 340px;
-      margin: 100px auto;
-      padding: 20px;
-      border-radius: 10px;
+      background: #fff; width: 100%; max-width: 420px; padding: 22px;
+      border-radius: 14px; border: 1px solid var(--border);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.22);
+      max-height: 92vh; overflow-y: auto;
     }
 
-    .modal-content h3 {
-      margin-bottom: 12px;
-      color: #1b6b3a;
+    .modal-content h3 { margin-bottom: 14px; color: var(--primary); }
+    .modal-content label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .modal-content input, .modal-content select, .modal-content textarea {
+      width: 100%; padding: 9px 11px; margin-bottom: 12px;
+      border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit;
     }
 
-    .modal-content input {
+    .img-preview-box {
       width: 100%;
-      padding: 8px;
-      margin-bottom: 10px;
-      border: 1px solid #cbd5d0;
-      border-radius: 6px;
+      height: 110px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8faf9;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .img-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; z-index: 300;
+      display: none; pointer-events: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1080px) {
+      .stats, .grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      nav { width: 100%; border-right: none; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+      nav button { width: auto; margin-bottom: 0; }
+      .stats, .stats-3, .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div>
-      <h2>🌱 FarmDirect</h2>
-      <p>From Farmers • To You</p>
+    <div class="brand-group">
+      <div>
+        <h2>FarmDirect</h2>
+        <p>Farmer Operations Portal</p>
+      </div>
+      <a class="home-link" href="index.html">← Home</a>
     </div>
-    <div style="display: flex; align-items: center; gap: 26px;">
-      <div class="user-badge">👤 <span id="farmerHeaderName">Farmer</span> (Farmer)</div>
-      <div><button class="btn" onclick="logout()">Logout</button></div>
+    <div class="header-right">
+      <div class="user-badge"><span id="farmerHeaderName">Farmer</span> • Grower</div>
+      <button class="btn" type="button" onclick="logout()">Logout</button>
     </div>
   </header>
 
-  <div class="container">
-    <nav>
-      <button onclick="openTab('dashboard')">Dashboard</button>
-      <button onclick="openTab('listings')">My Listings</button>
-      <button onclick="openTab('buyers')">Buyers</button>
-      <button onclick="openTab('orders')">Orders</button>
+  <div class="layout">
+    <nav aria-label="Farmer navigation">
+      <button type="button" class="active" data-tab="dashboard" onclick="openTab('dashboard', this)">Dashboard</button>
+      <button type="button" data-tab="listings" onclick="openTab('listings', this)">My Listings</button>
+      <button type="button" data-tab="buyers" onclick="openTab('buyers', this)">Buyers</button>
+      <button type="button" data-tab="orders" onclick="openTab('orders', this)">Orders</button>
     </nav>
 
     <main>
       <section id="dashboard" class="tab-section active">
         <div class="banner">
-          <h1>Good Morning, <span id="farmerWelcomeName">Farmer</span>!</h1>
-          <p>Your farm. Your produce. Your value.</p>
+          <div>
+            <h1>Welcome back, <span id="farmerWelcomeName">Farmer</span></h1>
+            <p>Manage your harvest listings and track live Quality Manager & Delivery status updates.</p>
+          </div>
+          <button class="btn" type="button" onclick="openCropModal()">+ Add New Crop</button>
         </div>
 
         <div class="stats">
           <div class="stat-card">
-            <p>Total Listings</p>
-            <h2 id="dashCount">4</h2>
-            <span>+2 this week</span>
+            <p>My Listings</p>
+            <h2 id="dashCropCount">0</h2>
+            <span>Active harvest catalog</span>
           </div>
           <div class="stat-card">
-            <p>Active Auctions</p>
-            <h2 id="dashAuctionCount">3</h2>
-            <span>+1 this week</span>
+            <p>Available Stock</p>
+            <h2 id="dashStockTotal">0 kg</h2>
+            <span>Ready for direct order</span>
           </div>
           <div class="stat-card">
-            <p>Total Orders</p>
-            <h2>5</h2>
-            <span>+2 this week</span>
+            <p>My Orders</p>
+            <h2 id="dashOrderCount">0</h2>
+            <span id="dashPendingLabel">0 awaiting manager check</span>
           </div>
-          <div class="stat-card" style="background-color: #f1fbf4;">
-            <p>Total Revenue</p>
-            <h2>₹ 24,500</h2>
-            <span>+15% this month</span>
+          <div class="stat-card" style="background: #f1fbf4;">
+            <p>My Gross Sales</p>
+            <h2 id="dashRevenue">₹ 0</h2>
+            <span>100% direct to farm</span>
           </div>
         </div>
 
         <div class="box">
           <div class="box-header">
-            <h3>Recent Orders</h3>
+            <h3>Recent Orders For Your Crops</h3>
+            <button class="btn-ghost" type="button" onclick="openTab('orders')">View All Orders</button>
           </div>
           <table>
             <thead>
               <tr>
+                <th>Order ID</th>
                 <th>Buyer</th>
                 <th>Crop</th>
                 <th>Amount</th>
-                <th>Status</th>
+                <th>Live Status</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Karan Singh</strong></td>
-                <td>Tomato (50 kg)</td>
-                <td>₹ 1,000</td>
-                <td><span class="pill yellow">Pending</span></td>
-              </tr>
-              <tr>
-                <td><strong>Suresh Kumar</strong></td>
-                <td>Lady's Finger (30 kg)</td>
-                <td>₹ 540</td>
-                <td><span class="pill blue">Shipped</span></td>
-              </tr>
-              <tr>
-                <td><strong>Anita Roy</strong></td>
-                <td>Mango (40 kg)</td>
-                <td>₹ 2,000</td>
-                <td><span class="pill green">Delivered</span></td>
-              </tr>
-            </tbody>
+            <tbody id="recentOrdersBody"></tbody>
           </table>
         </div>
       </section>
@@ -370,51 +338,20 @@
         <div class="box">
           <div class="box-header">
             <div>
-              <h3>My Listings (<span id="listCount">4</span>)</h3>
-              <p style="font-size: 13px; color: #666;">Manage your produce and stock</p>
+              <h3>My Listings (<span id="listCount">0</span>)</h3>
+              <p style="font-size: 13px; color: var(--muted);">Add, edit, nudge stock, or toggle availability on your produce.</p>
             </div>
-            <div style="display: flex; gap: 10px;">
-              <button class="btn" onclick="openAddModal()">+ Add Crop</button>
-            </div>
-          </div>
-
-          <div class="grid" id="allListingsGrid">
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="Tomato">
-              <h4>Tomato</h4>
-              <p class="price">₹ 20 / kg</p>
-              <p class="qty">Quantity: 200 kg</p>
-              <span class="pill green">Available</span>
-              <button class="btn-small" onclick="alert('Editing Tomato')">Edit</button>
-            </div>
-
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Paddy">
-              <h4>Paddy (Raw Rice)</h4>
-              <p class="price">₹ 28 / kg</p>
-              <p class="qty">Quantity: 500 kg</p>
-              <span class="pill green">Available</span>
-              <button class="btn-small" onclick="alert('Editing Paddy')">Edit</button>
-            </div>
-
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=400&q=80" alt="Lady's Finger">
-              <h4>Lady's Finger</h4>
-              <p class="price">₹ 18 / kg</p>
-              <p class="qty">Quantity: 100 kg</p>
-              <span class="pill green">Available</span>
-              <button class="btn-small" onclick="alert('Editing Lady\'s Finger')">Edit</button>
-            </div>
-
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=400&q=80" alt="Mango">
-              <h4>Mango (Alphonso)</h4>
-              <p class="price">₹ 50 / kg</p>
-              <p class="qty">Quantity: 50 kg</p>
-              <span class="pill blue">In Auction</span>
-              <button class="btn-small" onclick="alert('Editing Mango')">Edit</button>
+            <div class="toolbar">
+              <input type="search" id="cropSearch" placeholder="Search crop..." oninput="renderCrops()" />
+              <select id="cropStatusFilter" onchange="renderCrops()">
+                <option value="ALL">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Sold Out">Sold Out</option>
+              </select>
+              <button class="btn" type="button" onclick="openCropModal()">+ Add Crop</button>
             </div>
           </div>
+          <div class="grid" id="allListingsGrid"></div>
         </div>
       </section>
 
@@ -423,84 +360,64 @@
           <div class="box-header">
             <div>
               <h3>Buyers & Inquiries</h3>
-              <p style="font-size: 13px; color: #666;">Connect with wholesale and retail buyers</p>
+              <p style="font-size: 13px; color: var(--muted);">Respond to buyer inquiries and log new or updated deals.</p>
             </div>
+            <select id="inquiryFilter" onchange="renderInquiries()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+              <option value="ALL">All Inquiries</option>
+              <option value="New Inquiry">New Inquiry</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Deal Agreed">Deal Agreed</option>
+            </select>
           </div>
 
-          <table id="buyersTable">
+          <table>
             <thead>
               <tr>
-                <th>Buyer Name</th>
+                <th>Buyer</th>
                 <th>Location</th>
                 <th>Crop Requested</th>
                 <th>Quantity</th>
                 <th>Status</th>
-                <th>Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td><strong>Priya Sharma</strong></td>
-                <td>Coimbatore</td>
-                <td>Paddy (Raw Rice)</td>
-                <td>300 kg</td>
-                <td><span class="pill gray">Contacted</span></td>
-                <td><button class="btn-inline" onclick="alert('Message sent to Priya Sharma')">Message</button></td>
-              </tr>
-              <tr>
-                <td><strong>Ravi Teja</strong></td>
-                <td>Pollachi</td>
-                <td>Lady's Finger</td>
-                <td>80 kg</td>
-                <td><span class="pill green">Deal Agreed</span></td>
-                <td><button class="btn-inline" onclick="alert('Viewing deal with Ravi Teja')">View Deal</button></td>
-              </tr>
-              <tr>
-                <td><strong>Manoj Kumar</strong></td>
-                <td>Tiruppur</td>
-                <td>Tomato</td>
-                <td>150 kg</td>
-                <td><span class="pill yellow">New Inquiry</span></td>
-                <td><button class="btn-inline" onclick="alert('Reply sent to Manoj Kumar')">Reply</button></td>
-              </tr>
-              <tr>
-                <td><strong>Anita Roy</strong></td>
-                <td>Salem</td>
-                <td>Mango (Alphonso)</td>
-                <td>50 kg</td>
-                <td><span class="pill green">Verified Buyer</span></td>
-                <td><button class="btn-inline" onclick="alert('Message sent to Anita Roy')">Message</button></td>
-              </tr>
-            </tbody>
+            <tbody id="buyersTableBody"></tbody>
           </table>
         </div>
       </section>
 
       <section id="orders" class="tab-section">
-        <div class="stats">
+        <div class="stats stats-3">
           <div class="stat-card">
-            <p>All Orders</p>
-            <h2>5</h2>
-            <span>This month</span>
+            <p>My Orders</p>
+            <h2 id="ordersAllCount">0</h2>
+            <span>Orders on your crops</span>
           </div>
           <div class="stat-card">
-            <p>Pending Dispatch</p>
-            <h2>1</h2>
-            <span>Needs action</span>
+            <p>Awaiting Inspection / Transit</p>
+            <h2 id="ordersPendingCount">0</h2>
+            <span>Handled by Manager & Delivery</span>
           </div>
           <div class="stat-card">
-            <p>Completed Orders</p>
-            <h2>3</h2>
-            <span>Delivered</span>
+            <p>Delivered</p>
+            <h2 id="ordersDeliveredCount">0</h2>
+            <span>OTP-verified at customer</span>
           </div>
         </div>
 
         <div class="box">
           <div class="box-header">
             <div>
-              <h3>Customer Orders</h3>
-              <p style="font-size: 13px; color: #666;">Update delivery status for buyer orders</p>
+              <h3>Customer Orders (Live Fulfillment Tracking)</h3>
+              <p style="font-size: 13px; color: var(--muted);">Status updates automatically when the Quality Manager marks Shipped and Delivery verifies customer OTP.</p>
             </div>
+            <select id="orderStatusFilter" onchange="renderOrders()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+              <option value="ALL">All Orders</option>
+              <option value="Pending">Pending</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
           </div>
 
           <table>
@@ -509,156 +426,646 @@
                 <th>Order ID</th>
                 <th>Buyer</th>
                 <th>Crop & Quantity</th>
-                <th>Total Price</th>
-                <th>Order Date</th>
+                <th>Total</th>
+                <th>Date</th>
                 <th>Status</th>
-                <th>Update</th>
+                <th>Verification Stage</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>#ORD-105</td>
-                <td><strong>Karan Singh</strong></td>
-                <td>Tomato (50 kg)</td>
-                <td>₹ 1,000</td>
-                <td>07 Dec 2026</td>
-                <td id="status-105"><span class="pill yellow">Pending</span></td>
-                <td id="action-105"><button class="btn-inline" onclick="markShipped('105')">Mark Shipped</button></td>
-              </tr>
-              <tr>
-                <td>#ORD-104</td>
-                <td><strong>Suresh Kumar</strong></td>
-                <td>Lady's Finger (30 kg)</td>
-                <td>₹ 540</td>
-                <td>06 Dec 2026</td>
-                <td id="status-104"><span class="pill blue">Shipped</span></td>
-                <td id="action-104"><button class="btn-inline" onclick="markDelivered('104')">Mark Delivered</button></td>
-              </tr>
-              <tr>
-                <td>#ORD-103</td>
-                <td><strong>Anita Roy</strong></td>
-                <td>Mango (40 kg)</td>
-                <td>₹ 2,000</td>
-                <td>04 Dec 2026</td>
-                <td><span class="pill green">Delivered</span></td>
-                <td><span style="font-size: 12px; color: #777;">Completed</span></td>
-              </tr>
-              <tr>
-                <td>#ORD-102</td>
-                <td><strong>Priya Sharma</strong></td>
-                <td>Paddy (200 kg)</td>
-                <td>₹ 5,600</td>
-                <td>02 Dec 2026</td>
-                <td><span class="pill green">Delivered</span></td>
-                <td><span style="font-size: 12px; color: #777;">Completed</span></td>
-              </tr>
-              <tr>
-                <td>#ORD-101</td>
-                <td><strong>Ravi Teja</strong></td>
-                <td>Onion (100 kg)</td>
-                <td>₹ 1,200</td>
-                <td>30 Nov 2026</td>
-                <td><span class="pill green">Delivered</span></td>
-                <td><span style="font-size: 12px; color: #777;">Completed</span></td>
-              </tr>
-            </tbody>
+            <tbody id="ordersTableBody"></tbody>
           </table>
         </div>
       </section>
     </main>
   </div>
 
-  <div class="modal" id="addModal">
+  <!-- Add / Edit Crop Modal (with Crop Image upload or URL) -->
+  <div class="modal" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
     <div class="modal-content">
-      <h3>Add New Crop</h3>
-      <input type="text" id="cropName" placeholder="Crop Name (e.g., Onion)">
-      <input type="number" id="cropPrice" placeholder="Price per kg (e.g., 15)">
-      <input type="number" id="cropQty" placeholder="Quantity in kg (e.g., 100)">
-      <div style="display: flex; gap: 10px; justify-content: flex-end;">
-        <button class="btn-small" style="width: auto; margin: 0;" onclick="closeAddModal()">Cancel</button>
-        <button class="btn" onclick="saveCrop()">Save</button>
-      </div>
+      <h3 id="cropModalTitle">Add New Crop</h3>
+      <form onsubmit="saveCrop(event)">
+        <input type="hidden" id="editCropId" />
+
+        <label for="cropName">Crop Name</label>
+        <input type="text" id="cropName" placeholder="e.g., Red Onion" required />
+
+        <label for="cropCategory">Category</label>
+        <select id="cropCategory" onchange="updateCropPreview()">
+          <option value="Vegetables">Vegetables</option>
+          <option value="Grains">Grains</option>
+          <option value="Fruits">Fruits</option>
+        </select>
+
+        <label for="cropImgFile">Crop Photo (Upload Image File)</label>
+        <input type="file" id="cropImgFile" accept="image/*" onchange="handleCropFileChange(event)" />
+
+        <label for="cropImgUrl">Or Image URL (Optional)</label>
+        <input type="url" id="cropImgUrl" placeholder="https://example.com/crop.jpg" oninput="handleCropUrlInput()" />
+
+        <div class="img-preview-box" id="cropImgPreviewBox">
+          <span>Default category image will be used if none selected</span>
+        </div>
+
+        <label for="cropPrice">Price per kg (₹)</label>
+        <input type="number" id="cropPrice" min="1" step="1" placeholder="e.g., 24" required />
+
+        <label for="cropQty">Available Quantity (kg)</label>
+        <input type="number" id="cropQty" min="0" step="1" placeholder="e.g., 150" required />
+
+        <label for="cropStatus">Availability Status</label>
+        <select id="cropStatus">
+          <option value="Available">Available</option>
+          <option value="Sold Out">Sold Out</option>
+        </select>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px;">
+          <button class="btn-ghost" type="button" onclick="closeCropModal()">Cancel</button>
+          <button class="btn" type="submit">Save Crop</button>
+        </div>
+      </form>
     </div>
   </div>
 
+  <div class="modal" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <div class="modal-content">
+      <h3 id="msgModalTitle">Message Buyer</h3>
+      <form onsubmit="sendBuyerMessage(event)">
+        <input type="hidden" id="msgInquiryId" />
+        <p id="msgBuyerContext" style="font-size: 13px; color: var(--muted); margin-bottom: 10px;"></p>
+        <label for="msgText">Your Message</label>
+        <textarea id="msgText" rows="3" placeholder="Share harvest availability, rate, or pickup slot..." required></textarea>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button class="btn-ghost" type="button" onclick="closeMsgModal()">Close</button>
+          <button class="btn" type="submit">Send & Mark Contacted</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    var currentUser = JSON.parse(localStorage.getItem("farmdirect_currentUser"));
+    const STORAGE_KEYS = {
+      session: "farmdirect_currentUser",
+      crops: "farmdirect_crops",
+      orders: "farmdirect_orders",
+      inquiriesByFarmer: "farmdirect_inquiries_by_farmer"
+    };
 
-    if (currentUser == null) {
-      alert("Please login first!");
-      window.location.href = "home.html";
+    const CATEGORY_IMAGES = {
+      Vegetables: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80",
+      Grains: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80",
+      Fruits: "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=400&q=80"
+    };
+
+    const ROLE_REDIRECTS = {
+      customer: "shopping.html",
+      manager: "manager.html",
+      delivery: "delivery.html"
+    };
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+
+    function safeWrite(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    const currentUser = safeRead(STORAGE_KEYS.session, null);
+    if (!currentUser) {
+      window.location.href = "index.html";
+    } else if (currentUser.role !== "farmer") {
+      window.location.href = ROLE_REDIRECTS[currentUser.role] || "index.html";
     } else {
-      document.getElementById("farmerHeaderName").innerHTML = currentUser.name;
-      document.getElementById("farmerWelcomeName").innerHTML = currentUser.name;
+      document.getElementById("farmerHeaderName").textContent = currentUser.name;
+      document.getElementById("farmerWelcomeName").textContent = currentUser.name;
     }
 
-    var totalCrops = 4;
+    let allCrops = safeRead(STORAGE_KEYS.crops, []).map((c) => ({
+      ...c,
+      status: c.status === "In Auction" ? (c.qty > 0 ? "Available" : "Sold Out") : c.status
+    }));
+    let allOrders = safeRead(STORAGE_KEYS.orders, []);
+    let inquiriesByFarmer = safeRead(STORAGE_KEYS.inquiriesByFarmer, {});
+    let myInquiries = Array.isArray(inquiriesByFarmer[currentUser?.id]) ? inquiriesByFarmer[currentUser.id] : [];
+    let uploadedCropImageData = "";
 
-    function openTab(tabId) {
-      document.getElementById("dashboard").style.display = "none";
-      document.getElementById("listings").style.display = "none";
-      document.getElementById("buyers").style.display = "none";
-      document.getElementById("orders").style.display = "none";
+    function getMyCrops() { return allCrops.filter((c) => c.farmerId === currentUser.id); }
+    function getMyOrders() { return allOrders.filter((o) => o.farmerId === currentUser.id); }
 
-      document.getElementById(tabId).style.display = "flex";
+    function persistAll() {
+      inquiriesByFarmer[currentUser.id] = myInquiries;
+      safeWrite(STORAGE_KEYS.crops, allCrops);
+      safeWrite(STORAGE_KEYS.orders, allOrders);
+      safeWrite(STORAGE_KEYS.inquiriesByFarmer, inquiriesByFarmer);
     }
 
-    function openAddModal() {
-      document.getElementById("addModal").style.display = "block";
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
-    function closeAddModal() {
-      document.getElementById("addModal").style.display = "none";
+    function openTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const match = document.querySelector(`nav button[data-tab="${tabId}"]`);
+        if (match) match.classList.add("active");
+      }
     }
 
-    function saveCrop() {
-      var name = document.getElementById("cropName").value;
-      var price = document.getElementById("cropPrice").value;
-      var qty = document.getElementById("cropQty").value;
+    function cropBadge(status) { return status === "Sold Out" ? "red" : "green"; }
 
-      if (name == "" || price == "" || qty == "") {
-        alert("Please fill all fields!");
+    function orderBadge(status) {
+      if (status === "Delivered") return "green";
+      if (status === "Shipped") return "blue";
+      if (status === "Cancelled") return "red";
+      return "yellow";
+    }
+
+    function inquiryBadge(status) {
+      if (status === "Deal Agreed") return "green";
+      if (status === "Contacted") return "blue";
+      return "yellow";
+    }
+
+    function renderStats() {
+      const myCrops = getMyCrops();
+      const myOrders = getMyOrders();
+      const activeOrders = myOrders.filter((o) => o.status !== "Cancelled");
+      const pendingOrShipped = myOrders.filter((o) => o.status === "Pending" || o.status === "Shipped").length;
+      const pendingOnly = myOrders.filter((o) => o.status === "Pending").length;
+      const delivered = myOrders.filter((o) => o.status === "Delivered").length;
+      const totalStockKg = myCrops.reduce((sum, c) => sum + Number(c.qty || 0), 0);
+      const revenue = activeOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+      document.getElementById("dashCropCount").textContent = myCrops.length.toLocaleString("en-IN");
+      document.getElementById("dashStockTotal").textContent = `${totalStockKg.toLocaleString("en-IN")} kg`;
+      document.getElementById("dashOrderCount").textContent = myOrders.length.toLocaleString("en-IN");
+      document.getElementById("dashPendingLabel").textContent = `${pendingOnly} awaiting manager check`;
+      document.getElementById("dashRevenue").textContent = `₹ ${revenue.toLocaleString("en-IN")}`;
+
+      document.getElementById("ordersAllCount").textContent = myOrders.length.toLocaleString("en-IN");
+      document.getElementById("ordersPendingCount").textContent = pendingOrShipped.toLocaleString("en-IN");
+      document.getElementById("ordersDeliveredCount").textContent = delivered.toLocaleString("en-IN");
+    }
+
+    function nudgeStock(cropId, delta) {
+      allCrops = allCrops.map((c) => {
+        if (c.id !== cropId || c.farmerId !== currentUser.id) return c;
+        const nextQty = Math.max(0, Number(c.qty || 0) + delta);
+        const nextStatus = nextQty === 0 ? "Sold Out" : "Available";
+        return { ...c, qty: nextQty, status: nextStatus };
+      });
+      persistAll();
+      renderCrops();
+      renderStats();
+      showToast(delta > 0 ? `Added ${delta} kg stock` : `Reduced stock by ${Math.abs(delta)} kg`);
+    }
+
+    function renderCrops() {
+      const myCrops = getMyCrops();
+      const query = (document.getElementById("cropSearch")?.value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("cropStatusFilter")?.value || "ALL";
+
+      const filtered = myCrops.filter((c) => {
+        const matchesQuery = !query || c.name.toLowerCase().includes(query) || (c.category || "").toLowerCase().includes(query);
+        const matchesStatus = statusFilter === "ALL" || c.status === statusFilter;
+        return matchesQuery && matchesStatus;
+      });
+
+      document.getElementById("listCount").textContent = filtered.length;
+      const grid = document.getElementById("allListingsGrid");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">No listings yet. Click "+ Add Crop" to list your harvest.</p>`;
         return;
       }
 
-      var cardHTML =
-        '<div class="item-card">' +
-          '<img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="' + name + '">' +
-          '<h4>' + name + '</h4>' +
-          '<p class="price">₹ ' + price + ' / kg</p>' +
-          '<p class="qty">Quantity: ' + qty + ' kg</p>' +
-          '<span class="pill green">Available</span>' +
-          '<button class="btn-small" onclick="alert(\'Editing ' + name + '\')">Edit</button>' +
-        '</div>';
+      filtered.forEach((crop) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
 
-      document.getElementById("allListingsGrid").innerHTML += cardHTML;
+        const img = document.createElement("img");
+        img.src = crop.img || CATEGORY_IMAGES[crop.category] || CATEGORY_IMAGES.Vegetables;
+        img.alt = crop.name;
 
-      totalCrops = totalCrops + 1;
-      document.getElementById("listCount").innerHTML = totalCrops;
-      document.getElementById("dashCount").innerHTML = totalCrops;
+        const cat = document.createElement("span");
+        cat.className = "meta-cat";
+        cat.textContent = crop.category || "Produce";
 
-      document.getElementById("cropName").value = "";
-      document.getElementById("cropPrice").value = "";
-      document.getElementById("cropQty").value = "";
-      closeAddModal();
-      alert("Your crop is added!");
+        const title = document.createElement("h4");
+        title.textContent = crop.name;
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = `₹ ${crop.price} / kg`;
+
+        const qty = document.createElement("p");
+        qty.className = "qty";
+        qty.textContent = `Stock: ${crop.qty} kg`;
+
+        const pill = document.createElement("span");
+        pill.className = `pill ${cropBadge(crop.status)}`;
+        pill.textContent = crop.status;
+
+        const quickRow = document.createElement("div");
+        quickRow.className = "stock-quick";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.className = "btn-ghost";
+        minusBtn.type = "button";
+        minusBtn.textContent = "-10 kg";
+        minusBtn.addEventListener("click", () => nudgeStock(crop.id, -10));
+
+        const plusBtn = document.createElement("button");
+        plusBtn.className = "btn-ghost";
+        plusBtn.type = "button";
+        plusBtn.textContent = "+10 kg";
+        plusBtn.addEventListener("click", () => nudgeStock(crop.id, 10));
+
+        quickRow.append(minusBtn, plusBtn);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn-ghost";
+        editBtn.type = "button";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => openCropModal(crop.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-danger";
+        delBtn.type = "button";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteCrop(crop.id));
+
+        actions.append(editBtn, delBtn);
+        card.append(img, cat, title, price, qty, pill, quickRow, actions);
+        grid.appendChild(card);
+      });
     }
 
-    function markShipped(orderId) {
-      document.getElementById("status-" + orderId).innerHTML = '<span class="pill blue">Shipped</span>';
-      document.getElementById("action-" + orderId).innerHTML = '<button class="btn-inline" onclick="markDelivered(\'' + orderId + '\')">Mark Delivered</button>';
+    function setCropPreview(srcUrl) {
+      const box = document.getElementById("cropImgPreviewBox");
+      if (srcUrl) {
+        box.innerHTML = `<img src="${srcUrl}" alt="Crop preview" />`;
+      } else {
+        box.innerHTML = `<span>Default category image will be used if none selected</span>`;
+      }
     }
 
-    function markDelivered(orderId) {
-      document.getElementById("status-" + orderId).innerHTML = '<span class="pill green">Delivered</span>';
-      document.getElementById("action-" + orderId).innerHTML = '<span style="font-size: 12px; color: #777;">Completed</span>';
+    function handleCropFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        uploadedCropImageData = "";
+        updateCropPreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedCropImageData = e.target.result || "";
+        document.getElementById("cropImgUrl").value = "";
+        setCropPreview(uploadedCropImageData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCropUrlInput() {
+      const urlVal = document.getElementById("cropImgUrl").value.trim();
+      if (urlVal) {
+        uploadedCropImageData = "";
+        document.getElementById("cropImgFile").value = "";
+        setCropPreview(urlVal);
+      } else {
+        updateCropPreview();
+      }
+    }
+
+    function updateCropPreview() {
+      const urlVal = document.getElementById("cropImgUrl").value.trim();
+      const cat = document.getElementById("cropCategory").value;
+      const chosen = uploadedCropImageData || urlVal || CATEGORY_IMAGES[cat];
+      setCropPreview(chosen);
+    }
+
+    function openCropModal(cropId = null) {
+      const form = document.querySelector("#cropModal form");
+      form.reset();
+      uploadedCropImageData = "";
+
+      if (cropId) {
+        const crop = allCrops.find((c) => c.id === cropId && c.farmerId === currentUser.id);
+        if (!crop) return;
+        document.getElementById("cropModalTitle").textContent = "Edit Crop Listing";
+        document.getElementById("editCropId").value = crop.id;
+        document.getElementById("cropName").value = crop.name;
+        document.getElementById("cropCategory").value = crop.category || "Vegetables";
+        document.getElementById("cropPrice").value = crop.price;
+        document.getElementById("cropQty").value = crop.qty;
+        document.getElementById("cropStatus").value = crop.status === "Sold Out" ? "Sold Out" : "Available";
+
+        if (crop.img && crop.img.startsWith("data:")) {
+          uploadedCropImageData = crop.img;
+          setCropPreview(crop.img);
+        } else if (crop.img) {
+          document.getElementById("cropImgUrl").value = crop.img;
+          setCropPreview(crop.img);
+        } else {
+          updateCropPreview();
+        }
+      } else {
+        document.getElementById("cropModalTitle").textContent = "Add New Crop";
+        document.getElementById("editCropId").value = "";
+        document.getElementById("cropStatus").value = "Available";
+        updateCropPreview();
+      }
+
+      document.getElementById("cropModal").classList.add("open");
+      document.getElementById("cropName").focus();
+    }
+
+    function closeCropModal() { document.getElementById("cropModal").classList.remove("open"); }
+
+    function saveCrop(event) {
+      event.preventDefault();
+      const editId = document.getElementById("editCropId").value;
+      const name = document.getElementById("cropName").value.trim();
+      const category = document.getElementById("cropCategory").value;
+      const price = Number(document.getElementById("cropPrice").value);
+      const qty = Number(document.getElementById("cropQty").value);
+      const urlVal = document.getElementById("cropImgUrl").value.trim();
+      let status = document.getElementById("cropStatus").value;
+
+      if (!name || price <= 0 || qty < 0) {
+        showToast("Please enter valid crop details.");
+        return;
+      }
+      if (qty === 0) status = "Sold Out";
+
+      const chosenImg = uploadedCropImageData || urlVal || CATEGORY_IMAGES[category] || CATEGORY_IMAGES.Vegetables;
+
+      if (editId) {
+        allCrops = allCrops.map((c) =>
+          c.id === editId && c.farmerId === currentUser.id
+            ? { ...c, name, category, price, qty, status, img: chosenImg }
+            : c
+        );
+        showToast(`Updated ${name}`);
+      } else {
+        const targetId = `crop-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        allCrops.push({
+          id: targetId,
+          farmerId: currentUser.id,
+          farmer: currentUser.name,
+          name,
+          category,
+          price,
+          qty,
+          status,
+          img: chosenImg
+        });
+        showToast(`Added ${name} under ${currentUser.name}`);
+      }
+
+      persistAll();
+      renderCrops();
+      renderStats();
+      closeCropModal();
+    }
+
+    function deleteCrop(cropId) {
+      const target = allCrops.find((c) => c.id === cropId && c.farmerId === currentUser.id);
+      allCrops = allCrops.filter((c) => !(c.id === cropId && c.farmerId === currentUser.id));
+      persistAll();
+      renderCrops();
+      renderStats();
+      showToast(`Removed ${target ? target.name : "crop"}`);
+    }
+
+    function renderInquiries() {
+      const filter = document.getElementById("inquiryFilter")?.value || "ALL";
+      const body = document.getElementById("buyersTableBody");
+      body.innerHTML = "";
+
+      const list = myInquiries.filter((i) => filter === "ALL" || i.status === filter);
+
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="color: var(--muted);">No inquiries in this filter.</td></tr>`;
+        return;
+      }
+
+      list.forEach((inq) => {
+        const tr = document.createElement("tr");
+
+        const tdBuyer = document.createElement("td");
+        tdBuyer.innerHTML = `<strong>${escapeText(inq.buyer)}</strong><div style="font-size:12px;color:var(--muted);">${escapeText(inq.lastNote || "")}</div>`;
+
+        const tdLoc = document.createElement("td");
+        tdLoc.textContent = inq.location;
+
+        const tdCrop = document.createElement("td");
+        tdCrop.textContent = inq.crop;
+
+        const tdQty = document.createElement("td");
+        tdQty.textContent = inq.qty;
+
+        const tdStatus = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `pill ${inquiryBadge(inq.status)}`;
+        pill.textContent = inq.status;
+        tdStatus.appendChild(pill);
+
+        const tdAct = document.createElement("td");
+        tdAct.style.display = "flex";
+        tdAct.style.gap = "6px";
+        tdAct.style.flexWrap = "wrap";
+
+        const msgBtn = document.createElement("button");
+        msgBtn.className = "btn-ghost";
+        msgBtn.type = "button";
+        msgBtn.textContent = "Message";
+        msgBtn.addEventListener("click", () => openMsgModal(inq.id));
+
+        const agreeBtn = document.createElement("button");
+        agreeBtn.className = "btn-ghost";
+        agreeBtn.type = "button";
+        agreeBtn.textContent = inq.status === "Deal Agreed" ? "Agreed" : "Agree Deal";
+        agreeBtn.disabled = inq.status === "Deal Agreed";
+        agreeBtn.addEventListener("click", () => agreeDeal(inq.id));
+
+        tdAct.append(msgBtn, agreeBtn);
+        tr.append(tdBuyer, tdLoc, tdCrop, tdQty, tdStatus, tdAct);
+        body.appendChild(tr);
+      });
+    }
+
+    function openMsgModal(inqId) {
+      const inq = myInquiries.find((i) => i.id === inqId);
+      if (!inq) return;
+      document.getElementById("msgInquiryId").value = inq.id;
+      document.getElementById("msgBuyerContext").textContent = `To ${inq.buyer} (${inq.location}) — ${inq.crop}, ${inq.qty}`;
+      document.getElementById("msgText").value = "";
+      document.getElementById("msgModal").classList.add("open");
+      document.getElementById("msgText").focus();
+    }
+
+    function closeMsgModal() { document.getElementById("msgModal").classList.remove("open"); }
+
+    function sendBuyerMessage(event) {
+      event.preventDefault();
+      const id = document.getElementById("msgInquiryId").value;
+      const note = document.getElementById("msgText").value.trim();
+      myInquiries = myInquiries.map((i) =>
+        i.id === id ? { ...i, status: i.status === "Deal Agreed" ? "Deal Agreed" : "Contacted", lastNote: note } : i
+      );
+      persistAll();
+      renderInquiries();
+      closeMsgModal();
+      showToast("Message saved");
+    }
+
+    function agreeDeal(inqId) {
+      myInquiries = myInquiries.map((i) => (i.id === inqId ? { ...i, status: "Deal Agreed" } : i));
+      persistAll();
+      renderInquiries();
+      showToast("Deal marked as agreed");
+    }
+
+    function verificationStageText(order) {
+      if (order.status === "Pending") {
+        return "Awaiting Quality Manager inspection";
+      }
+      if (order.status === "Shipped") {
+        return `Approved by ${order.inspectedBy || "Manager"} · Out for delivery`;
+      }
+      if (order.status === "Delivered") {
+        return `OTP verified by ${order.deliveredBy || "Delivery Partner"}`;
+      }
+      return "Order cancelled by buyer";
+    }
+
+    function renderOrders() {
+      const myOrders = getMyOrders();
+      const filter = document.getElementById("orderStatusFilter")?.value || "ALL";
+      const ordersBody = document.getElementById("ordersTableBody");
+      ordersBody.innerHTML = "";
+
+      const visibleOrders = myOrders.filter((o) => filter === "ALL" || o.status === filter);
+
+      if (visibleOrders.length === 0) {
+        ordersBody.innerHTML = `<tr><td colspan="7" style="color: var(--muted);">No orders found for your crops.</td></tr>`;
+      }
+
+      visibleOrders.forEach((order) => {
+        const tr = document.createElement("tr");
+
+        const tdCode = document.createElement("td");
+        tdCode.textContent = order.code;
+
+        const tdBuyer = document.createElement("td");
+        const strong = document.createElement("strong");
+        strong.textContent = order.buyer;
+        tdBuyer.appendChild(strong);
+
+        const tdCrop = document.createElement("td");
+        tdCrop.textContent = order.crop;
+
+        const tdAmt = document.createElement("td");
+        tdAmt.className = "price";
+        tdAmt.textContent = `₹ ${Number(order.amount).toLocaleString("en-IN")}`;
+
+        const tdDate = document.createElement("td");
+        tdDate.textContent = order.date;
+
+        const tdStatus = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `pill ${orderBadge(order.status)}`;
+        pill.textContent = order.status;
+        tdStatus.appendChild(pill);
+
+        const tdStage = document.createElement("td");
+        tdStage.style.fontSize = "12px";
+        tdStage.style.color = "var(--muted)";
+        tdStage.textContent = verificationStageText(order);
+
+        tr.append(tdCode, tdBuyer, tdCrop, tdAmt, tdDate, tdStatus, tdStage);
+        ordersBody.appendChild(tr);
+      });
+
+      const recentBody = document.getElementById("recentOrdersBody");
+      recentBody.innerHTML = "";
+      if (myOrders.length === 0) {
+        recentBody.innerHTML = `<tr><td colspan="5" style="color: var(--muted);">No recent orders on your crops yet.</td></tr>`;
+      } else {
+        myOrders.slice(0, 4).forEach((order) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${escapeText(order.code)}</td>
+            <td><strong>${escapeText(order.buyer)}</strong></td>
+            <td>${escapeText(order.crop)}</td>
+            <td class="price">₹ ${Number(order.amount).toLocaleString("en-IN")}</td>
+            <td><span class="pill ${orderBadge(order.status)}">${escapeText(order.status)}</span></td>
+          `;
+          recentBody.appendChild(tr);
+        });
+      }
+    }
+
+    function escapeText(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
     }
 
     function logout() {
-      localStorage.removeItem("farmdirect_currentUser");
+      localStorage.removeItem(STORAGE_KEYS.session);
       window.location.href = "index.html";
     }
-  </script>
 
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.orders || e.key === STORAGE_KEYS.crops) {
+        allOrders = safeRead(STORAGE_KEYS.orders, []);
+        allCrops = safeRead(STORAGE_KEYS.crops, []);
+        renderStats();
+        renderCrops();
+        renderOrders();
+      }
+    });
+
+    document.getElementById("cropModal").addEventListener("click", (e) => {
+      if (e.target.id === "cropModal") closeCropModal();
+    });
+
+    document.getElementById("msgModal").addEventListener("click", (e) => {
+      if (e.target.id === "msgModal") closeMsgModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCropModal();
+        closeMsgModal();
+      }
+    });
+
+    persistAll();
+    renderStats();
+    renderCrops();
+    renderInquiries();
+    renderOrders();
+  </script>
 </body>
 </html>

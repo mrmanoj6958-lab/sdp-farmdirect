@@ -1,355 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FarmDirect - Customer Shop</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmDirect — Customer Produce Store</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --primary: #14532d;
+      --primary-hover: #0d3a1f;
+      --primary-soft: #e7f5ed;
+      --primary-border: #b3dec5;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dce5e0;
+      --radius: 14px;
     }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #f4f7f5;
-      font-family: Arial, sans-serif;
-      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
 
     header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #dce3df;
-      padding: 15px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
     }
 
-    header h2 {
-      color: #1b6b3a;
-      font-size: 22px;
+    .brand-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .brand-group h2 { color: var(--primary); font-size: 21px; letter-spacing: -0.02em; }
+    .brand-group p { font-size: 12px; color: var(--muted); }
+
+    .home-link {
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      color: var(--primary); background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px; border-radius: 8px;
     }
 
-    header p {
-      font-size: 12px;
-      color: #555555;
-    }
+    .home-link:hover { background: #d4ede0; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     .user-pill {
-      background-color: #e8f5ee;
-      color: #1b6b3a;
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: bold;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
     }
 
-    .container {
-      display: flex;
-      min-height: 100vh;
-    }
+    .layout { display: flex; min-height: calc(100vh - 68px); }
 
     nav {
-      width: 200px;
-      background-color: #ffffff;
-      border-right: 1px solid #dce3df;
-      padding: 20px 12px;
+      width: 220px; flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 12px;
     }
 
     nav button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 14px;
-      margin-bottom: 6px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      font-size: 14px;
-      color: #444444;
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 11px 14px; margin-bottom: 6px;
+      border: none; border-radius: 10px; background: transparent;
+      font-size: 14px; font-weight: 500; color: #334155;
       cursor: pointer;
     }
 
-    main {
-      flex: 1;
-      padding: 24px;
+    nav button:hover { background: var(--bg); }
+
+    nav button.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary);
     }
 
-    .tab-section {
-      display: none;
-      flex-direction: column;
-      gap: 18px;
+    .cart-badge-num {
+      background: var(--primary); color: #fff;
+      font-size: 11px; padding: 2px 9px;
+      border-radius: 999px; font-weight: 700;
+      display: inline-block;
     }
 
-    .tab-section.active {
-      display: flex;
-    }
+    main { flex: 1; padding: 24px; min-width: 0; }
+
+    .tab-section { display: none; flex-direction: column; gap: 18px; }
+    .tab-section.active { display: flex; }
 
     .banner {
-      background-color: #e9f5ec;
-      border: 1px solid #cde5d4;
-      border-radius: 10px;
-      padding: 20px;
+      background: linear-gradient(125deg, #e5f5ec 0%, #f4fbf7 60%, #ffffff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius); padding: 22px 26px;
+      box-shadow: 0 6px 20px rgba(20, 83, 45, 0.05);
     }
 
-    .banner h1 {
-      font-size: 22px;
-      color: #163a24;
-      margin-bottom: 4px;
-    }
-
-    .banner p {
-      font-size: 14px;
-      color: #3f5c49;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 16px;
-    }
-
-    .stat-box {
-      flex: 1;
-      background-color: #ffffff;
-      border: 1px solid #dce3df;
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .stat-box p {
-      font-size: 13px;
-      color: #555555;
-    }
-
-    .stat-box h2 {
-      font-size: 22px;
-      color: #111111;
-      margin-top: 6px;
-    }
+    .banner h1 { font-size: 24px; letter-spacing: -0.02em; color: #0d2818; margin-bottom: 4px; }
+    .banner p { font-size: 14px; color: #375343; }
 
     .box {
-      background-color: #ffffff;
-      border: 1px solid #dce3df;
-      border-radius: 10px;
-      padding: 18px 22px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      overflow-x: auto; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
     }
 
-    h3 {
-      font-size: 17px;
-      color: #163a24;
-      margin-bottom: 12px;
+    .box-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .filters input, .filters select {
+      padding: 8px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; background: #fff;
     }
 
-    p {
-      font-size: 14px;
-      color: #444444;
+    .filters input:focus, .filters select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12); }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .item-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; background: #fff;
+      display: flex; flex-direction: column;
     }
 
-    input[type="text"] {
-      padding: 8px 12px;
-      border: 1px solid #cbd5d0;
+    .item-card:hover { box-shadow: 0 16px 30px rgba(20, 83, 45, 0.13); border-color: var(--primary-border); }
+
+    .item-card img {
+      width: 100%; height: 118px; object-fit: cover;
+      border-radius: 9px; margin-bottom: 10px;
+    }
+
+    .meta-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .item-card h4 { font-size: 16px; margin: 2px 0 4px; }
+    .price { color: var(--primary); font-weight: 800; font-size: 15px; }
+    .qty { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; width: fit-content; margin-bottom: 10px;
+    }
+
+    .green { background: #e5f6eb; color: #15803d; }
+    .blue { background: #e8f2ff; color: #1d4ed8; }
+    .yellow { background: #fef3c7; color: #b45309; }
+    .red { background: #fee2e2; color: #b91c1c; }
+
+    .order-id-badge {
+      display: inline-block;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 14px;
-      width: 260px;
-      margin-right: 8px;
-      margin-bottom: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .otp-chip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .stepper-wrap { margin-top: 4px; max-width: 210px; }
+    .stepper { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+    .step-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; }
+    .step-dot.done { background: #16a34a; }
+    .step-dot.active { background: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); }
+
+    .progress-track {
+      width: 100%; height: 4px; background: #e2e8f0;
+      border-radius: 99px; overflow: hidden; margin-top: 5px;
+    }
+
+    .progress-bar {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
     }
 
     .btn {
-      background-color: #1b6b3a;
-      color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary) 0%, #1b6e3c 100%);
+      color: #fff; border: none; padding: 9px 16px;
+      border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    .btn-light {
-      background-color: #e8f5ee;
-      color: #1b6b3a;
-      border: 1px solid #cde5d4;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+    .btn:hover { box-shadow: 0 8px 18px rgba(20, 83, 45, 0.22); }
 
     .btn-small {
-      margin-top: 10px;
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px solid #cde5d4;
-      background-color: #e8f5ee;
-      color: #1b6b3a;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
+      margin-top: auto; width: 100%; padding: 8px 10px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft); color: var(--primary);
+      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .btn-small:hover:not(:disabled) { background: #14532d; color: #fff; }
+    .btn-small:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-light {
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    th, td {
-      padding: 12px 10px;
-      text-align: left;
-      border-bottom: 1px solid #e6ece8;
-      font-size: 14px;
+    .btn-light:hover { background: #d3ede0; }
+
+    .qty-controls { display: inline-flex; align-items: center; gap: 8px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid #e6ece8; font-size: 14px; }
+    tbody tr:hover { background-color: #f4faf6; }
+    th { background: #f8faf9; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
     }
 
-    th {
-      background-color: #f8faf9;
-      color: #555555;
-      font-size: 13px;
+    .stat-box:hover { box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+    .stat-box p { font-size: 13px; color: var(--muted); }
+    .stat-box h2 { font-size: 24px; margin-top: 6px; }
+
+    .summary-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; max-width: 360px; }
+    .summary-total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; font-weight: 800; font-size: 16px; }
+
+    .checkout-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 780px; margin: 14px 0; }
+    .checkout-grid label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .checkout-grid input, .checkout-grid select { width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; z-index: 300;
+      display: none; pointer-events: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1080px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .checkout-grid { grid-template-columns: 1fr; }
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .item-card {
-      border: 1px solid #dce3df;
-      border-radius: 8px;
-      padding: 14px;
-      background-color: #ffffff;
-    }
-
-    .item-card img {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .item-card h4 {
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .price {
-      color: #1b6b3a;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .qty {
-      font-size: 12px;
-      color: #666666;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .green { background-color: #e5f6eb; color: #15803d; }
-    .blue { background-color: #e8f2ff; color: #1d4ed8; }
-    .yellow { background-color: #fef3c7; color: #b45309; }
-    .gray { background-color: #f1f5f9; color: #475569; }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
-      font-size: 14px;
-      max-width: 340px;
-    }
-
-    .summary-total {
-      border-top: 1px solid #dce3df;
-      margin-top: 6px;
-      padding-top: 10px;
-      font-weight: bold;
-      font-size: 16px;
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      nav { width: 100%; border-right: none; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+      nav button { width: auto; margin-bottom: 0; }
+      .stats-row, .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div>
-      <h2>🌱 FarmDirect</h2>
-      <p>From Farmers • To You</p>
+    <div class="brand-group">
+      <div>
+        <h2>FarmDirect</h2>
+        <p>Customer Produce Store</p>
+      </div>
+      <a class="home-link" href="index.html">← Home</a>
     </div>
-    <div style="display: flex; align-items: center; gap: 20px;">
-      <div class="user-pill">🛒 Buyer: <span id="buyerHeaderName">Buyer</span></div>
-      <button class="btn" onclick="logout()">Logout</button>
+    <div class="header-right">
+      <div class="user-pill">Buyer: <span id="buyerHeaderName">Buyer</span></div>
+      <button class="btn" type="button" onclick="logout()">Logout</button>
     </div>
   </header>
 
-  <div class="container">
-    <nav>
-      <button onclick="openTab('shop')">Shop Produce</button>
-      <button onclick="openTab('cart')">Cart (<span id="navCartCount">0</span>)</button>
-      <button onclick="openTab('orders')">Orders</button>
+  <div class="layout">
+    <nav aria-label="Shop navigation">
+      <button type="button" class="active" data-tab="shop" onclick="openTab('shop', this)">Shop Produce</button>
+      <button type="button" id="navCartTab" data-tab="cart" onclick="openTab('cart', this)">
+        <span>Cart</span>
+        <strong class="cart-badge-num" id="navCartCount">0</strong>
+      </button>
+      <button type="button" data-tab="orders" onclick="openTab('orders', this)">My Orders</button>
     </nav>
 
     <main>
       <section id="shop" class="tab-section active">
         <div class="banner">
           <h1>Fresh Produce Directly From Local Farmers</h1>
-          <p>Browse daily harvest from farms near you.</p>
+          <p>Free delivery on orders above ₹ 500 • Standard local delivery ₹ 20.</p>
         </div>
 
         <div class="box">
-          <h3>Available Produce</h3>
-          <div class="grid" id="allListingsGrid">
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80" alt="Tomato">
-              <h4>Tomato</h4>
-              <p class="price">₹ 20 / kg</p>
-              <p class="qty">Quantity: 200 kg</p>
-              <span class="pill green">Available</span>
-              <button class="btn-small" onclick="buyItem('Tomato', 'Arun Kumar', 20)">Buy</button>
-            </div>
-
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" alt="Paddy">
-              <h4>Paddy (Raw Rice)</h4>
-              <p class="price">₹ 28 / kg</p>
-              <p class="qty">Quantity: 500 kg</p>
-              <span class="pill green">Available</span>
-              <button class="btn-small" onclick="buyItem('Paddy (Raw Rice)', 'Arun Kumar', 28)">Buy</button>
-            </div>
-
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?auto=format&fit=crop&w=400&q=80" alt="Lady's Finger">
-              <h4>Lady's Finger</h4>
-              <p class="price">₹ 18 / kg</p>
-              <p class="qty">Quantity: 100 kg</p>
-              <span class="pill green">Available</span>
-              <button class="btn-small" onclick="buyItem('Lady\'s Finger', 'Arun Kumar', 18)">Buy</button>
-            </div>
-
-            <div class="item-card">
-              <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=400&q=80" alt="Mango">
-              <h4>Mango (Alphonso)</h4>
-              <p class="price">₹ 50 / kg</p>
-              <p class="qty">Quantity: 50 kg</p>
-              <span class="pill blue">In Auction</span>
-              <button class="btn-small" onclick="buyItem('Mango (Alphonso)', 'Arun Kumar', 50)">Buy</button>
+          <div class="box-header">
+            <h3>Available Harvest</h3>
+            <div class="filters">
+              <input type="search" id="shopSearch" placeholder="Search crop or farmer..." oninput="renderCatalog()" />
+              <select id="categoryFilter" onchange="renderCatalog()">
+                <option value="ALL">All Categories</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Grains">Grains</option>
+                <option value="Fruits">Fruits</option>
+              </select>
+              <select id="sortSelect" onchange="renderCatalog()">
+                <option value="default">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="qty-desc">Stock: High to Low</option>
+              </select>
             </div>
           </div>
+
+          <div class="grid" id="allListingsGrid"></div>
         </div>
       </section>
 
       <section id="cart" class="tab-section">
         <div class="banner">
           <h1>Your Shopping Cart</h1>
-          <p>Review your selected farm produce before placing your order.</p>
+          <p>Cart items and checkout details are saved per customer account.</p>
         </div>
 
         <div class="box">
@@ -365,16 +342,12 @@
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody id="cartTableBody">
-              <tr>
-                <td colspan="6">Your cart is empty.</td>
-              </tr>
-            </tbody>
+            <tbody id="cartTableBody"></tbody>
           </table>
         </div>
 
         <div class="box">
-          <h3>Order Summary & Delivery</h3>
+          <h3>Order Summary & Checkout</h3>
           <div class="summary-line">
             <span>Items Subtotal</span>
             <span>₹ <span id="subTotal">0</span></span>
@@ -388,34 +361,47 @@
             <span class="price">₹ <span id="grandTotal">0</span></span>
           </div>
 
-          <div style="margin-top: 16px;">
-            <p style="margin-bottom: 8px;"><strong>Payment Mode:</strong> Cash on Delivery</p>
-            <input type="text" id="deliveryAddress" placeholder="Enter delivery address...">
-            <input type="text" id="deliveryPhone" placeholder="Phone number...">
-            <br>
-            <button class="btn" onclick="placeOrder()">Place Order</button>
-          </div>
+          <form onsubmit="placeOrder(event)">
+            <div class="checkout-grid">
+              <div>
+                <label for="deliveryAddress">Delivery Location / Address</label>
+                <input type="text" id="deliveryAddress" placeholder="Door no, street, area, city" required />
+              </div>
+              <div>
+                <label for="deliveryPhone">Delivery Contact Phone</label>
+                <input type="tel" id="deliveryPhone" placeholder="10-digit phone number" required />
+              </div>
+              <div>
+                <label for="paymentMode">Payment Mode</label>
+                <select id="paymentMode">
+                  <option value="Cash on Delivery">Cash on Delivery</option>
+                  <option value="UPI on Delivery">UPI on Delivery</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn" type="submit">Place Order</button>
+          </form>
         </div>
       </section>
 
       <section id="orders" class="tab-section">
         <div class="banner">
           <h1>My Orders</h1>
-          <p>Track your recent and past produce orders from farmers.</p>
+          <p>Each order has a unique Order ID tied to your account. Share your Delivery OTP with the delivery partner upon arrival.</p>
         </div>
 
         <div class="stats-row">
           <div class="stat-box">
-            <p>Total Orders</p>
-            <h2 id="totalOrdersNum">3</h2>
+            <p>My Total Orders</p>
+            <h2 id="totalOrdersNum">0</h2>
           </div>
           <div class="stat-box">
             <p>Active Orders</p>
-            <h2 id="activeOrdersNum">1</h2>
+            <h2 id="activeOrdersNum">0</h2>
           </div>
           <div class="stat-box">
             <p>Delivered</p>
-            <h2>2</h2>
+            <h2 id="deliveredOrdersNum">0</h2>
           </div>
         </div>
 
@@ -424,193 +410,495 @@
           <table>
             <thead>
               <tr>
-                <th>Order ID</th>
+                <th>Unique Order ID</th>
                 <th>Crop & Quantity</th>
                 <th>Farmer</th>
                 <th>Total</th>
                 <th>Date</th>
-                <th>Status</th>
+                <th>Status & Delivery OTP</th>
+                <th>Action</th>
               </tr>
             </thead>
-            <tbody id="ordersTableBody">
-              <tr>
-                <td>#ORD-203</td>
-                <td><strong>Tomato (10 kg)</strong></td>
-                <td>Arun Kumar</td>
-                <td class="price">₹ 200</td>
-                <td>08 Dec 2026</td>
-                <td><span class="pill yellow">Pending</span></td>
-              </tr>
-              <tr>
-                <td>#ORD-202</td>
-                <td><strong>Mango (5 kg)</strong></td>
-                <td>Arun Kumar</td>
-                <td class="price">₹ 250</td>
-                <td>05 Dec 2026</td>
-                <td><span class="pill green">Delivered</span></td>
-              </tr>
-              <tr>
-                <td>#ORD-201</td>
-                <td><strong>Paddy (20 kg)</strong></td>
-                <td>Arun Kumar</td>
-                <td class="price">₹ 560</td>
-                <td>01 Dec 2026</td>
-                <td><span class="pill green">Delivered</span></td>
-              </tr>
-            </tbody>
+            <tbody id="ordersTableBody"></tbody>
           </table>
         </div>
       </section>
     </main>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    var currentUser = JSON.parse(localStorage.getItem("farmdirect_currentUser"));
+    const STORAGE_KEYS = {
+      session: "farmdirect_currentUser",
+      crops: "farmdirect_crops",
+      orders: "farmdirect_orders",
+      cartsByCustomer: "farmdirect_carts_by_customer",
+      selectedCategory: "farmdirect_selected_category"
+    };
 
-    if (currentUser == null) {
-      alert("Please login first!");
-      window.location.href = "home.html";
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80";
+
+    const ROLE_REDIRECTS = {
+      farmer: "dashboard_1.html",
+      manager: "manager.html",
+      delivery: "delivery.html"
+    };
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+
+    function safeWrite(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    const currentUser = safeRead(STORAGE_KEYS.session, null);
+    if (!currentUser) {
+      window.location.href = "index.html";
+    } else if (currentUser.role !== "customer") {
+      window.location.href = ROLE_REDIRECTS[currentUser.role] || "index.html";
     } else {
-      document.getElementById("buyerHeaderName").innerHTML = currentUser.name;
+      document.getElementById("buyerHeaderName").textContent = currentUser.name;
     }
 
-    var cart = [];
-    var orderNumber = 204;
-    var totalOrders = 3;
-    var activeOrders = 1;
+    let catalog = safeRead(STORAGE_KEYS.crops, []).map((c) => ({
+      ...c,
+      status: c.status === "In Auction" ? (c.qty > 0 ? "Available" : "Sold Out") : c.status
+    }));
+    let allOrders = safeRead(STORAGE_KEYS.orders, []);
+    let cartsByCustomer = safeRead(STORAGE_KEYS.cartsByCustomer, {});
+    let myCart = Array.isArray(cartsByCustomer[currentUser?.id]) ? cartsByCustomer[currentUser.id] : [];
 
-    function openTab(tabId) {
-      document.getElementById("shop").style.display = "none";
-      document.getElementById("cart").style.display = "none";
-      document.getElementById("orders").style.display = "none";
-
-      document.getElementById(tabId).style.display = "flex";
+    const initialCat = safeRead(STORAGE_KEYS.selectedCategory, "ALL");
+    if (initialCat && ["ALL", "Vegetables", "Grains", "Fruits"].includes(initialCat)) {
+      document.getElementById("categoryFilter").value = initialCat;
+      localStorage.removeItem(STORAGE_KEYS.selectedCategory);
     }
 
-    function buyItem(name, farmer, price) {
-      var found = false;
+    function getMyOrders() { return allOrders.filter((o) => o.customerId === currentUser.id); }
 
-      for (var i = 0; i < cart.length; i++) {
-        if (cart[i].name == name) {
-          cart[i].qty = cart[i].qty + 1;
-          found = true;
-          break;
-        }
+    function persistShopState() {
+      cartsByCustomer[currentUser.id] = myCart;
+      safeWrite(STORAGE_KEYS.crops, catalog);
+      safeWrite(STORAGE_KEYS.orders, allOrders);
+      safeWrite(STORAGE_KEYS.cartsByCustomer, cartsByCustomer);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function formatToday() {
+      return new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function buildUniqueCustomerOrderId(user, offset) {
+      const cleanPrefix = String(user.name || "CUST")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .toUpperCase()
+        .slice(0, 4) || "CUST";
+      const userShort = String(user.id || "0000").slice(-4).toUpperCase();
+      const timePart = String(Date.now() + offset).slice(-6);
+      return `FD-${cleanPrefix}-${userShort}-${timePart}`;
+    }
+
+    function openTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        const match = document.querySelector(`nav button[data-tab="${tabId}"]`);
+        if (match) match.classList.add("active");
+      }
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("shopSearch")?.value || "").trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter")?.value || "ALL";
+      const sort = document.getElementById("sortSelect")?.value || "default";
+
+      let list = catalog.filter((item) => {
+        const matchesQ = !q || item.name.toLowerCase().includes(q) || (item.farmer || "").toLowerCase().includes(q);
+        const matchesCat = cat === "ALL" || item.category === cat;
+        return matchesQ && matchesCat;
+      });
+
+      if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+      if (sort === "qty-desc") list = [...list].sort((a, b) => b.qty - a.qty);
+
+      const grid = document.getElementById("allListingsGrid");
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">No matching crops found.</p>`;
+        return;
       }
 
-      if (found == false) {
-        cart.push({
-          name: name,
-          farmer: farmer,
-          price: price,
+      list.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+
+        const img = document.createElement("img");
+        img.src = item.img || FALLBACK_IMG;
+        img.alt = item.name;
+
+        const catLabel = document.createElement("span");
+        catLabel.className = "meta-cat";
+        catLabel.textContent = item.category || "Produce";
+
+        const title = document.createElement("h4");
+        title.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = `₹ ${item.price} / kg`;
+
+        const qty = document.createElement("p");
+        qty.className = "qty";
+        qty.textContent = `Stock: ${item.qty} kg · Farmer: ${item.farmer || "Grower"}`;
+
+        const pill = document.createElement("span");
+        const isOut = item.qty <= 0 || item.status === "Sold Out";
+        pill.className = `pill ${isOut ? "red" : "green"}`;
+        pill.textContent = isOut ? "Sold Out" : "Available";
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn-small";
+        addBtn.disabled = isOut;
+        addBtn.textContent = isOut ? "Out of Stock" : "Add 1 kg to Cart";
+        addBtn.addEventListener("click", () => addToCart(item));
+
+        card.append(img, catLabel, title, price, qty, pill, addBtn);
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(item) {
+      const existing = myCart.find((c) => c.cropId === item.id);
+      const currentQtyInCart = existing ? existing.qty : 0;
+
+      if (currentQtyInCart + 1 > item.qty) {
+        showToast(`Only ${item.qty} kg available for ${item.name}`);
+        return;
+      }
+
+      if (existing) {
+        existing.qty += 1;
+        existing.price = item.price;
+      } else {
+        myCart.push({
+          cropId: item.id,
+          farmerId: item.farmerId,
+          farmer: item.farmer || "Grower",
+          name: item.name,
+          price: item.price,
           qty: 1
         });
       }
 
+      persistShopState();
       updateCart();
-      alert(name + " (1 kg) added to cart!");
+      showToast(`${item.name} (1 kg) added to your cart`);
+    }
+
+    function changeQty(index, delta) {
+      const entry = myCart[index];
+      if (!entry) return;
+      const crop = catalog.find((c) => c.id === entry.cropId);
+      const maxQty = crop ? crop.qty : 9999;
+
+      if (delta > 0 && entry.qty + delta > maxQty) {
+        showToast(`Max available stock is ${maxQty} kg`);
+        return;
+      }
+
+      entry.qty += delta;
+      if (entry.qty <= 0) myCart.splice(index, 1);
+
+      persistShopState();
+      updateCart();
     }
 
     function removeItem(index) {
-      cart.splice(index, 1);
+      myCart.splice(index, 1);
+      persistShopState();
       updateCart();
     }
 
     function updateCart() {
-      document.getElementById("navCartCount").innerHTML = cart.length;
-      document.getElementById("cartBoxCount").innerHTML = cart.length;
+      document.getElementById("navCartCount").textContent = myCart.length;
+      document.getElementById("cartBoxCount").textContent = myCart.length;
 
-      var body = document.getElementById("cartTableBody");
+      const body = document.getElementById("cartTableBody");
+      body.innerHTML = "";
 
-      if (cart.length == 0) {
-        body.innerHTML = '<tr><td colspan="6">Your cart is empty.</td></tr>';
-        document.getElementById("subTotal").innerHTML = "0";
-        document.getElementById("deliveryFee").innerHTML = "0";
-        document.getElementById("grandTotal").innerHTML = "0";
+      if (myCart.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="color: var(--muted);">Your cart is empty.</td></tr>`;
+        document.getElementById("subTotal").textContent = "0";
+        document.getElementById("deliveryFee").textContent = "0";
+        document.getElementById("grandTotal").textContent = "0";
         return;
       }
 
-      var rows = "";
-      var subTotal = 0;
+      let subTotal = 0;
 
-      for (var i = 0; i < cart.length; i++) {
-        var itemTotal = cart[i].price * cart[i].qty;
-        subTotal = subTotal + itemTotal;
+      myCart.forEach((item, idx) => {
+        const lineTotal = item.price * item.qty;
+        subTotal += lineTotal;
 
-        rows +=
-          '<tr>' +
-            '<td><strong>' + cart[i].name + '</strong></td>' +
-            '<td>' + cart[i].farmer + '</td>' +
-            '<td>₹ ' + cart[i].price + ' / kg</td>' +
-            '<td>' + cart[i].qty + ' kg</td>' +
-            '<td class="price">₹ ' + itemTotal + '</td>' +
-            '<td><button class="btn-light" onclick="removeItem(' + i + ')">Remove</button></td>' +
-          '</tr>';
-      }
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeText(item.name)}</strong></td>
+          <td>${escapeText(item.farmer)}</td>
+          <td>₹ ${item.price} / kg</td>
+          <td></td>
+          <td class="price">₹ ${lineTotal}</td>
+          <td></td>
+        `;
 
-      body.innerHTML = rows;
-      document.getElementById("subTotal").innerHTML = subTotal;
-      document.getElementById("deliveryFee").innerHTML = "20";
-      document.getElementById("grandTotal").innerHTML = subTotal + 20;
+        const controls = document.createElement("div");
+        controls.className = "qty-controls";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "btn-light";
+        minusBtn.textContent = "-";
+        minusBtn.addEventListener("click", () => changeQty(idx, -1));
+
+        const qtySpan = document.createElement("span");
+        qtySpan.textContent = `${item.qty} kg`;
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "btn-light";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", () => changeQty(idx, 1));
+
+        controls.append(minusBtn, qtySpan, plusBtn);
+        tr.children[3].appendChild(controls);
+
+        const remBtn = document.createElement("button");
+        remBtn.type = "button";
+        remBtn.className = "btn-light";
+        remBtn.textContent = "Remove";
+        remBtn.addEventListener("click", () => removeItem(idx));
+        tr.children[5].appendChild(remBtn);
+
+        body.appendChild(tr);
+      });
+
+      const fee = subTotal >= 500 ? 0 : 20;
+      document.getElementById("subTotal").textContent = subTotal;
+      document.getElementById("deliveryFee").textContent = fee;
+      document.getElementById("grandTotal").textContent = subTotal + fee;
     }
 
-    function placeOrder() {
-      if (cart.length == 0) {
-        alert("Your cart is empty!");
-        return;
+    function renderStatusStepper(order) {
+      const status = order.status;
+      if (status === "Cancelled") {
+        return `<span class="pill red" style="margin-bottom:4px;">Cancelled</span><div class="stepper-wrap"><div class="stepper">Order cancelled</div></div>`;
+      }
+      const d1 = status === "Pending" ? "active" : "done";
+      const d2 = status === "Shipped" ? "active" : status === "Delivered" ? "done" : "";
+      const d3 = status === "Delivered" ? "done" : "";
+      const pct = status === "Delivered" ? "100%" : status === "Shipped" ? "66%" : "33%";
+      const pillCls = status === "Delivered" ? "green" : status === "Shipped" ? "blue" : "yellow";
+
+      let otpHtml = "";
+      if (status === "Shipped" && order.deliveryOtp) {
+        otpHtml = `<div class="otp-chip">Delivery OTP: ${escapeText(order.deliveryOtp)}</div>`;
+      } else if (status === "Pending") {
+        otpHtml = `<div style="font-size:11px;color:var(--muted);margin-top:4px;">Awaiting Quality Manager check</div>`;
       }
 
-      var address = document.getElementById("deliveryAddress").value;
-      var phone = document.getElementById("deliveryPhone").value;
+      return `
+        <span class="pill ${pillCls}" style="margin-bottom:4px;">${escapeText(status)}</span>
+        <div class="stepper-wrap" title="Placed -> Shipped -> Delivered">
+          <div class="stepper">
+            <span class="step-dot ${d1}"></span>Placed
+            <span class="step-dot ${d2}"></span>Shipped
+            <span class="step-dot ${d3}"></span>Delivered
+          </div>
+          <div class="progress-track"><div class="progress-bar" style="width:${pct};"></div></div>
+        </div>
+        ${otpHtml}
+      `;
+    }
 
-      if (address == "" || phone == "") {
-        alert("Please enter delivery address and phone number!");
-        return;
+    function renderOrders() {
+      const myOrders = getMyOrders();
+      const body = document.getElementById("ordersTableBody");
+      body.innerHTML = "";
+
+      if (myOrders.length === 0) {
+        body.innerHTML = `<tr><td colspan="7" style="color: var(--muted);">You have not placed any orders yet.</td></tr>`;
       }
 
-      var itemsText = "";
-      var subTotal = 0;
+      myOrders.forEach((order) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="order-id-badge">${escapeText(order.code)}</span></td>
+          <td><strong>${escapeText(order.crop)}</strong></td>
+          <td>${escapeText(order.farmer)}</td>
+          <td class="price">₹ ${Number(order.total ?? order.amount ?? 0).toLocaleString("en-IN")}</td>
+          <td>${escapeText(order.date)}</td>
+          <td>${renderStatusStepper(order)}</td>
+          <td></td>
+        `;
 
-      for (var i = 0; i < cart.length; i++) {
-        itemsText += cart[i].name + " (" + cart[i].qty + " kg)";
-        if (i < cart.length - 1) {
-          itemsText += ", ";
+        if (order.status === "Pending") {
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "btn-light";
+          cancelBtn.textContent = "Cancel";
+          cancelBtn.addEventListener("click", () => cancelOrder(order.id));
+          tr.children[6].appendChild(cancelBtn);
+        } else {
+          tr.children[6].innerHTML = `<span style="font-size:12px;color:var(--muted);">—</span>`;
         }
-        subTotal = subTotal + (cart[i].price * cart[i].qty);
+
+        body.appendChild(tr);
+      });
+
+      const total = myOrders.length;
+      const delivered = myOrders.filter((o) => o.status === "Delivered").length;
+      const active = myOrders.filter((o) => o.status !== "Delivered" && o.status !== "Cancelled").length;
+
+      document.getElementById("totalOrdersNum").textContent = total;
+      document.getElementById("activeOrdersNum").textContent = active;
+      document.getElementById("deliveredOrdersNum").textContent = delivered;
+    }
+
+    function cancelOrder(orderId) {
+      const order = allOrders.find((o) => o.id === orderId && o.customerId === currentUser.id);
+      if (!order || order.status !== "Pending") return;
+      order.status = "Cancelled";
+
+      (order.rawItems || []).forEach((ri) => {
+        const crop = catalog.find((c) => c.id === ri.cropId);
+        if (crop) {
+          crop.qty += ri.qty;
+          if (crop.status === "Sold Out" && crop.qty > 0) crop.status = "Available";
+        }
+      });
+
+      persistShopState();
+      renderCatalog();
+      renderOrders();
+      showToast(`Order ${order.code} cancelled`);
+    }
+
+    function placeOrder(event) {
+      event.preventDefault();
+      if (myCart.length === 0) {
+        showToast("Your cart is empty");
+        return;
       }
 
-      var newRow =
-        '<tr>' +
-          '<td>#ORD-' + orderNumber + '</td>' +
-          '<td><strong>' + itemsText + '</strong></td>' +
-          '<td>' + cart[0].farmer + '</td>' +
-          '<td class="price">₹ ' + (subTotal + 20) + '</td>' +
-          '<td>08 Dec 2026</td>' +
-          '<td><span class="pill yellow">Pending</span></td>' +
-        '</tr>';
+      const address = document.getElementById("deliveryAddress").value.trim();
+      const phone = document.getElementById("deliveryPhone").value.trim();
+      const payment = document.getElementById("paymentMode").value;
 
-      document.getElementById("ordersTableBody").innerHTML = newRow + document.getElementById("ordersTableBody").innerHTML;
+      if (!address || !phone) {
+        showToast("Please complete delivery location and phone");
+        return;
+      }
 
-      orderNumber = orderNumber + 1;
-      totalOrders = totalOrders + 1;
-      activeOrders = activeOrders + 1;
-      document.getElementById("totalOrdersNum").innerHTML = totalOrders;
-      document.getElementById("activeOrdersNum").innerHTML = activeOrders;
+      const byFarmer = new Map();
+      myCart.forEach((item) => {
+        const fKey = item.farmerId || item.farmer;
+        if (!byFarmer.has(fKey)) {
+          byFarmer.set(fKey, { farmerId: item.farmerId, farmer: item.farmer, items: [] });
+        }
+        byFarmer.get(fKey).items.push(item);
 
-      cart = [];
+        const crop = catalog.find((c) => c.id === item.cropId);
+        if (crop) {
+          crop.qty = Math.max(0, crop.qty - item.qty);
+          if (crop.qty === 0) crop.status = "Sold Out";
+        }
+      });
+
+      const date = formatToday();
+      let createdCount = 0;
+
+      byFarmer.forEach((group) => {
+        const subTotal = group.items.reduce((s, c) => s + c.price * c.qty, 0);
+        const fee = subTotal >= 500 ? 0 : 20;
+        const total = subTotal + fee;
+        const code = buildUniqueCustomerOrderId(currentUser, createdCount);
+        const id = `ord-${Date.now()}-${createdCount}`;
+        const itemsText = group.items.map((c) => `${c.name} (${c.qty} kg)`).join(", ");
+        const deliveryOtp = String(Math.floor(100000 + Math.random() * 900000));
+
+        allOrders.unshift({
+          id,
+          code,
+          farmerId: group.farmerId,
+          farmer: group.farmer,
+          customerId: currentUser.id,
+          buyer: currentUser.name,
+          customerContact: currentUser.contact || phone,
+          crop: `${itemsText} · ${payment}`,
+          amount: total,
+          total: total,
+          date,
+          status: "Pending",
+          deliveryOtp: deliveryOtp,
+          address,
+          phone,
+          rawItems: group.items.map((c) => ({ cropId: c.cropId, name: c.name, qty: c.qty }))
+        });
+        createdCount += 1;
+      });
+
+      myCart = [];
+      persistShopState();
+      renderCatalog();
       updateCart();
-      document.getElementById("deliveryAddress").value = "";
-      document.getElementById("deliveryPhone").value = "";
-
-      alert("Order placed successfully!");
+      renderOrders();
+      event.target.reset();
+      showToast(createdCount > 1 ? `Placed ${createdCount} orders with unique Order IDs!` : "Order placed! Check your unique Order ID.");
       openTab("orders");
     }
 
+    function escapeText(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
     function logout() {
-      localStorage.removeItem("farmdirect_currentUser");
+      localStorage.removeItem(STORAGE_KEYS.session);
       window.location.href = "index.html";
     }
-  </script>
 
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.orders || e.key === STORAGE_KEYS.crops) {
+        allOrders = safeRead(STORAGE_KEYS.orders, []);
+        catalog = safeRead(STORAGE_KEYS.crops, []);
+        renderCatalog();
+        renderOrders();
+      }
+    });
+
+    persistShopState();
+    renderCatalog();
+    updateCart();
+    renderOrders();
+  </script>
 </body>
 </html>

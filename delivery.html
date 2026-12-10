@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmDirect — Delivery Partner Portal</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-soft: #e7f5ed;
+      --primary-border: #b3dec5;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dce5e0;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .brand-group h2 { color: var(--primary); font-size: 20px; }
+    .brand-group p { font-size: 12px; color: var(--muted); }
+
+    .home-link {
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      color: var(--primary); background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px; border-radius: 8px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .user-badge {
+      background: #fef3c7; color: #b45309;
+      border: 1px solid #fde68a;
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+    }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+    .banner {
+      background: #e8f5ed;
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius); padding: 22px 26px;
+    }
+
+    .banner h1 { font-size: 24px; color: #0d2818; margin-bottom: 4px; }
+    .banner p { font-size: 14px; color: #375343; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+
+    .stat-card p { font-size: 13px; color: var(--muted); }
+    .stat-card h2 { font-size: 25px; margin: 6px 0; }
+    .stat-card span { font-size: 12px; color: var(--primary); font-weight: 700; }
+
+    .box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      overflow-x: auto;
+    }
+
+    .box-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .toolbar input, .toolbar select {
+      padding: 8px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; background: #fff;
+    }
+
+    .toolbar input { width: 220px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #e6ece8; font-size: 14px; vertical-align: middle; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; background: #fafcfb; }
+
+    .price { color: var(--primary); font-weight: 800; }
+
+    .order-id-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .detail-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+
+    .green { background: #e5f6eb; color: #15803d; }
+    .blue { background: #e8f2ff; color: #1d4ed8; }
+
+    .otp-verify-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .otp-verify-row input {
+      width: 110px;
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff; border: none;
+      padding: 9px 16px; border-radius: 9px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .btn-deliver {
+      background: #15803d;
+      color: #fff; border: none;
+      padding: 7px 12px; border-radius: 7px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; z-index: 300;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-group">
+      <div>
+        <h2>FarmDirect</h2>
+        <p>Delivery Partner Portal</p>
+      </div>
+      <a class="home-link" href="index.html">← Home</a>
+    </div>
+    <div class="header-right">
+      <div class="user-badge">Delivery: <span id="deliveryHeaderName">Partner</span></div>
+      <button class="btn" type="button" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="banner">
+      <h1>Manager-Approved Delivery Shipments</h1>
+      <p>Only orders approved for delivery by the Quality Manager appear here. Verify the customer's 6-digit OTP to mark Delivered.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <p>Ready for Delivery</p>
+        <h2 id="delShippedCount">0</h2>
+        <span>Approved by Quality Manager</span>
+      </div>
+      <div class="stat-card">
+        <p>Delivered Orders</p>
+        <h2 id="delDeliveredCount">0</h2>
+        <span>Customer OTP verified</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-header">
+        <div>
+          <h3>Delivery Queue</h3>
+          <p style="font-size: 13px; color: var(--muted);">Search by customer Order ID and verify the OTP provided by the customer at delivery.</p>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="delOrderIdSearch" placeholder="Search by Order ID..." oninput="renderDeliveryOrders()" />
+          <select id="delStatusFilter" onchange="renderDeliveryOrders()">
+            <option value="Shipped">Ready for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="ALL">All Manager-Approved</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer Name</th>
+            <th>Contact / Email</th>
+            <th>Delivery Location</th>
+            <th>Order Details</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Customer OTP Verification</th>
+          </tr>
+        </thead>
+        <tbody id="delOrdersBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      session: "farmdirect_currentUser",
+      orders: "farmdirect_orders",
+      users: "farmdirect_users"
+    };
+
+    const ROLE_REDIRECTS = {
+      farmer: "dashboard_1.html",
+      customer: "shopping.html",
+      manager: "manager.html"
+    };
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+
+    function safeWrite(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    const currentUser = safeRead(STORAGE_KEYS.session, null);
+    if (!currentUser) {
+      window.location.href = "index.html";
+    } else if (currentUser.role !== "delivery") {
+      window.location.href = ROLE_REDIRECTS[currentUser.role] || "index.html";
+    } else {
+      document.getElementById("deliveryHeaderName").textContent = currentUser.name;
+    }
+
+    // Only real customer orders approved by the manager (Shipped or Delivered) appear here
+    function loadApprovedDeliveries() {
+      const rawOrders = safeRead(STORAGE_KEYS.orders, []);
+      if (!Array.isArray(rawOrders)) return [];
+      return rawOrders.filter(
+        (o) => o && o.customerId && o.buyer && o.code && (o.status === "Shipped" || o.status === "Delivered")
+      );
+    }
+
+    let approvedOrders = loadApprovedDeliveries();
+
+    function lookupCustomerContact(order) {
+      if (order.customerContact) return order.customerContact;
+      const users = safeRead(STORAGE_KEYS.users, []);
+      const match = Array.isArray(users) ? users.find((u) => u.id === order.customerId) : null;
+      return match ? match.contact : "";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function renderStats() {
+      const shipped = approvedOrders.filter((o) => o.status === "Shipped").length;
+      const delivered = approvedOrders.filter((o) => o.status === "Delivered").length;
+
+      document.getElementById("delShippedCount").textContent = shipped;
+      document.getElementById("delDeliveredCount").textContent = delivered;
+    }
+
+    function renderDeliveryOrders() {
+      const filter = document.getElementById("delStatusFilter").value || "Shipped";
+      const searchId = (document.getElementById("delOrderIdSearch")?.value || "").trim().toLowerCase();
+      const body = document.getElementById("delOrdersBody");
+      body.innerHTML = "";
+
+      const list = approvedOrders.filter((o) => {
+        const matchesStatus = filter === "ALL" || o.status === filter;
+        const matchesId = !searchId || String(o.code || "").toLowerCase().includes(searchId);
+        return matchesStatus && matchesId;
+      });
+
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="8" style="color: var(--muted);">No manager-approved deliveries found. Orders appear here only after the Quality Manager approves them.</td></tr>`;
+        return;
+      }
+
+      list.forEach((order) => {
+        const tr = document.createElement("tr");
+        const regContact = lookupCustomerContact(order);
+        const deliveryPhone = order.phone || "";
+
+        const tdCode = document.createElement("td");
+        tdCode.innerHTML = `<span class="order-id-badge">${escapeText(order.code)}</span><div class="detail-line">${escapeText(order.date)}</div>`;
+
+        const tdBuyer = document.createElement("td");
+        tdBuyer.innerHTML = `<strong>${escapeText(order.buyer)}</strong>`;
+
+        const tdContact = document.createElement("td");
+        let contactHtml = "";
+        if (regContact) {
+          contactHtml += `<div><strong>Account:</strong> ${escapeText(regContact)}</div>`;
+        }
+        if (deliveryPhone && deliveryPhone !== regContact) {
+          contactHtml += `<div class="detail-line"><strong>Phone:</strong> ${escapeText(deliveryPhone)}</div>`;
+        }
+        tdContact.innerHTML = contactHtml || `<span class="detail-line">Not provided</span>`;
+
+        const tdLocation = document.createElement("td");
+        tdLocation.innerHTML = `<div>${escapeText(order.address || "Not provided")}</div>`;
+
+        const tdCrop = document.createElement("td");
+        tdCrop.innerHTML = `<div>${escapeText(order.crop)}</div><div class="detail-line">Farm: ${escapeText(order.farmer || "Grower")}</div>`;
+
+        const tdAmt = document.createElement("td");
+        tdAmt.className = "price";
+        tdAmt.textContent = `₹ ${Number(order.amount ?? order.total ?? 0).toLocaleString("en-IN")}`;
+
+        const tdStatus = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = `pill ${order.status === "Delivered" ? "green" : "blue"}`;
+        pill.textContent = order.status === "Shipped" ? "Ready for Delivery" : "Delivered";
+        tdStatus.appendChild(pill);
+
+        const tdOtp = document.createElement("td");
+        if (order.status === "Shipped") {
+          const wrap = document.createElement("div");
+          wrap.className = "otp-verify-row";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.maxLength = 6;
+          input.placeholder = "6-digit OTP";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-deliver";
+          btn.textContent = "Verify & Deliver";
+          btn.addEventListener("click", () => verifyCustomerOtp(order.id, input.value.trim()));
+
+          wrap.append(input, btn);
+          tdOtp.appendChild(wrap);
+        } else {
+          tdOtp.innerHTML = `<span style="font-size:12px;color:#15803d;font-weight:700;">OTP Verified & Delivered</span>`;
+        }
+
+        tr.append(tdCode, tdBuyer, tdContact, tdLocation, tdCrop, tdAmt, tdStatus, tdOtp);
+        body.appendChild(tr);
+      });
+    }
+
+    function verifyCustomerOtp(orderId, enteredOtp) {
+      const order = approvedOrders.find((o) => o.id === orderId && o.status === "Shipped");
+      if (!order) return;
+
+      if (!enteredOtp) {
+        showToast("Please enter the 6-digit OTP from the customer.");
+        return;
+      }
+
+      if (enteredOtp !== String(order.deliveryOtp)) {
+        showToast("Invalid OTP! Ask customer to check My Orders for their Delivery OTP.");
+        return;
+      }
+
+      const rawOrders = safeRead(STORAGE_KEYS.orders, []);
+      const updated = rawOrders.map((o) =>
+        o.id === orderId
+          ? { ...o, status: "Delivered", deliveredBy: currentUser.name }
+          : o
+      );
+
+      safeWrite(STORAGE_KEYS.orders, updated);
+      approvedOrders = loadApprovedDeliveries();
+      renderStats();
+      renderDeliveryOrders();
+      showToast(`OTP matched! Order ${order.code} marked Delivered.`);
+    }
+
+    function escapeText(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_KEYS.session);
+      window.location.href = "index.html";
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEYS.orders) {
+        approvedOrders = loadApprovedDeliveries();
+        renderStats();
+        renderDeliveryOrders();
+      }
+    });
+
+    renderStats();
+    renderDeliveryOrders();
+  </script>
+</body>
+</html>
